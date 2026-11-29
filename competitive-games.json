@@ -657,6 +657,15 @@
         "300"
       ]
     },
+    "basketball/mens-college-basketball:401917551": {
+      "date": "2026-11-29T03:00Z",
+      "eventId": "401917551",
+      "sport": "basketball/mens-college-basketball",
+      "teamIds": [
+        "2351",
+        "28"
+      ]
+    },
     "basketball/mens-college-basketball:401917953": {
       "date": "2026-11-21T20:00Z",
       "eventId": "401917953",
@@ -2754,6 +2763,15 @@
         "30"
       ]
     },
+    "basketball/womens-college-basketball:401921214": {
+      "date": "2026-11-29T01:00Z",
+      "eventId": "401921214",
+      "sport": "basketball/womens-college-basketball",
+      "teamIds": [
+        "239",
+        "2550"
+      ]
+    },
     "basketball/womens-college-basketball:401921427": {
       "date": "2026-11-23T18:30Z",
       "eventId": "401921427",
@@ -2781,6 +2799,15 @@
         "57"
       ]
     },
+    "football/college-football:401856757": {
+      "date": "2026-11-29T00:30Z",
+      "eventId": "401856757",
+      "sport": "football/college-football",
+      "teamIds": [
+        "2",
+        "333"
+      ]
+    },
     "football/college-football:401856761": {
       "date": "2026-11-28T17:00Z",
       "eventId": "401856761",
@@ -2806,15 +2833,6 @@
       "teamIds": [
         "228",
         "2579"
-      ]
-    },
-    "football/college-football:401856864": {
-      "date": "2026-11-15T03:30Z",
-      "eventId": "401856864",
-      "sport": "football/college-football",
-      "teamIds": [
-        "12",
-        "254"
       ]
     },
     "football/college-football:401856865": {
@@ -2860,6 +2878,24 @@
       "teamIds": [
         "197",
         "9"
+      ]
+    },
+    "football/college-football:401856874": {
+      "date": "2026-11-29T02:30Z",
+      "eventId": "401856874",
+      "sport": "football/college-football",
+      "teamIds": [
+        "239",
+        "248"
+      ]
+    },
+    "football/college-football:401856877": {
+      "date": "2026-11-28T23:15Z",
+      "eventId": "401856877",
+      "sport": "football/college-football",
+      "teamIds": [
+        "197",
+        "2305"
       ]
     },
     "football/college-football:401856887": {
@@ -2934,6 +2970,15 @@
         "213"
       ]
     },
+    "football/college-football:401858541": {
+      "date": "2026-11-29T00:30Z",
+      "eventId": "401858541",
+      "sport": "football/college-football",
+      "teamIds": [
+        "2483",
+        "264"
+      ]
+    },
     "football/college-football:401858542": {
       "date": "2026-11-28T21:15Z",
       "eventId": "401858542",
@@ -2968,6 +3013,15 @@
       "teamIds": [
         "21",
         "68"
+      ]
+    },
+    "football/college-football:401860928": {
+      "date": "2026-11-29T02:30Z",
+      "eventId": "401860928",
+      "sport": "football/college-football",
+      "teamIds": [
+        "326",
+        "328"
       ]
     },
     "football/college-football:401860929": {
@@ -3085,6 +3139,15 @@
       "teamIds": [
         "23",
         "2439"
+      ]
+    },
+    "football/college-football:401864547": {
+      "date": "2026-11-29T04:00Z",
+      "eventId": "401864547",
+      "sport": "football/college-football",
+      "teamIds": [
+        "16",
+        "62"
       ]
     },
     "football/college-football:401864549": {
@@ -3368,5 +3431,5 @@
     }
   },
   "schema": 1,
-  "updated": "2026-11-29T03:02:49.050657+00:00"
+  "updated": "2026-11-29T16:59:57.742246+00:00"
 }
