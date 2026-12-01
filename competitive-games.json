@@ -306,6 +306,15 @@
         "58"
       ]
     },
+    "basketball/mens-college-basketball:401911280": {
+      "date": "2026-12-01T00:00Z",
+      "eventId": "401911280",
+      "sport": "basketball/mens-college-basketball",
+      "teamIds": [
+        "161",
+        "2066"
+      ]
+    },
     "basketball/mens-college-basketball:401911309": {
       "date": "2026-11-19T00:00Z",
       "eventId": "401911309",
@@ -774,6 +783,15 @@
         "71"
       ]
     },
+    "basketball/mens-college-basketball:401919737": {
+      "date": "2026-12-01T01:00Z",
+      "eventId": "401919737",
+      "sport": "basketball/mens-college-basketball",
+      "teamIds": [
+        "2130",
+        "339"
+      ]
+    },
     "basketball/mens-college-basketball:401919761": {
       "date": "2026-11-24T00:00Z",
       "eventId": "401919761",
@@ -799,15 +817,6 @@
       "teamIds": [
         "2330",
         "315"
-      ]
-    },
-    "basketball/mens-college-basketball:401919807": {
-      "date": "2026-11-17T00:00Z",
-      "eventId": "401919807",
-      "sport": "basketball/mens-college-basketball",
-      "teamIds": [
-        "112358",
-        "2900"
       ]
     },
     "basketball/mens-college-basketball:401919808": {
@@ -970,15 +979,6 @@
       "teamIds": [
         "104",
         "108"
-      ]
-    },
-    "basketball/mens-college-basketball:401920373": {
-      "date": "2026-11-17T03:00Z",
-      "eventId": "401920373",
-      "sport": "basketball/mens-college-basketball",
-      "teamIds": [
-        "2640",
-        "28"
       ]
     },
     "basketball/mens-college-basketball:401920413": {
@@ -1483,15 +1483,6 @@
       "teamIds": [
         "2065",
         "2539"
-      ]
-    },
-    "basketball/mens-college-basketball:401921087": {
-      "date": "2026-11-16T23:00Z",
-      "eventId": "401921087",
-      "sport": "basketball/mens-college-basketball",
-      "teamIds": [
-        "2378",
-        "314"
       ]
     },
     "basketball/mens-college-basketball:401921097": {
@@ -2133,6 +2124,15 @@
         "2083"
       ]
     },
+    "basketball/mens-college-basketball:401924954": {
+      "date": "2026-12-01T01:00Z",
+      "eventId": "401924954",
+      "sport": "basketball/mens-college-basketball",
+      "teamIds": [
+        "2277",
+        "2710"
+      ]
+    },
     "basketball/mens-college-basketball:401925013": {
       "date": "2026-11-22T22:00Z",
       "eventId": "401925013",
@@ -2275,15 +2275,6 @@
       "teamIds": [
         "2449",
         "249"
-      ]
-    },
-    "basketball/mens-college-basketball:401925864": {
-      "date": "2026-11-17T00:00Z",
-      "eventId": "401925864",
-      "sport": "basketball/mens-college-basketball",
-      "teamIds": [
-        "202",
-        "98"
       ]
     },
     "basketball/mens-college-basketball:401925865": {
@@ -2439,15 +2430,6 @@
         "71"
       ]
     },
-    "basketball/mens-college-basketball:401927364": {
-      "date": "2026-11-17T00:30Z",
-      "eventId": "401927364",
-      "sport": "basketball/mens-college-basketball",
-      "teamIds": [
-        "2181",
-        "2627"
-      ]
-    },
     "basketball/mens-college-basketball:401927365": {
       "date": "2026-11-21T20:00Z",
       "eventId": "401927365",
@@ -2464,6 +2446,15 @@
       "teamIds": [
         "2181",
         "68"
+      ]
+    },
+    "basketball/mens-college-basketball:401927383": {
+      "date": "2026-12-01T01:00Z",
+      "eventId": "401927383",
+      "sport": "basketball/mens-college-basketball",
+      "teamIds": [
+        "265",
+        "93"
       ]
     },
     "basketball/mens-college-basketball:401927392": {
@@ -3384,15 +3375,6 @@
         "6"
       ]
     },
-    "football/nfl:401873065": {
-      "date": "2026-11-17T01:15Z",
-      "eventId": "401873065",
-      "sport": "football/nfl",
-      "teamIds": [
-        "24",
-        "33"
-      ]
-    },
     "football/nfl:401873068": {
       "date": "2026-11-22T18:00Z",
       "eventId": "401873068",
@@ -3503,5 +3485,5 @@
     }
   },
   "schema": 1,
-  "updated": "2026-11-30T21:30:15.660195+00:00"
+  "updated": "2026-12-01T10:50:42.575468+00:00"
 }
