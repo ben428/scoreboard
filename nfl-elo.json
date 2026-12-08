@@ -1,7 +1,7 @@
 {
   "site": "nflanalytic.com",
   "season": 2026,
-  "updated": "2026-12-07",
+  "updated": "2026-12-08",
   "weeks": {
     "1": [
       {
@@ -1555,6 +1555,128 @@
         "elo_home": 1643.8,
         "elo_away": 1460.4,
         "locked": "2026-12-01"
+      }
+    ],
+    "14": [
+      {
+        "gameday": "2026-12-10",
+        "home": "NE",
+        "away": "MIN",
+        "elo_home": 1571.3,
+        "elo_away": 1619.6,
+        "locked": "2026-12-08"
+      },
+      {
+        "gameday": "2026-12-13",
+        "home": "CLE",
+        "away": "ATL",
+        "elo_home": 1471.1,
+        "elo_away": 1391.5,
+        "locked": "2026-12-08"
+      },
+      {
+        "gameday": "2026-12-13",
+        "home": "MIA",
+        "away": "CHI",
+        "elo_home": 1318.2,
+        "elo_away": 1672.6,
+        "locked": "2026-12-08"
+      },
+      {
+        "gameday": "2026-12-13",
+        "home": "NYJ",
+        "away": "DEN",
+        "elo_home": 1370.8,
+        "elo_away": 1627.9,
+        "locked": "2026-12-08"
+      },
+      {
+        "gameday": "2026-12-13",
+        "home": "WAS",
+        "away": "HOU",
+        "elo_home": 1447.8,
+        "elo_away": 1545.4,
+        "locked": "2026-12-08"
+      },
+      {
+        "gameday": "2026-12-13",
+        "home": "PHI",
+        "away": "IND",
+        "elo_home": 1431.7,
+        "elo_away": 1372.7,
+        "locked": "2026-12-08"
+      },
+      {
+        "gameday": "2026-12-13",
+        "home": "CIN",
+        "away": "KC",
+        "elo_home": 1565.4,
+        "elo_away": 1623.7,
+        "locked": "2026-12-08"
+      },
+      {
+        "gameday": "2026-12-13",
+        "home": "CAR",
+        "away": "NO",
+        "elo_home": 1468.3,
+        "elo_away": 1362.6,
+        "locked": "2026-12-08"
+      },
+      {
+        "gameday": "2026-12-13",
+        "home": "BAL",
+        "away": "TB",
+        "elo_home": 1450.5,
+        "elo_away": 1457.9,
+        "locked": "2026-12-08"
+      },
+      {
+        "gameday": "2026-12-13",
+        "home": "DET",
+        "away": "TEN",
+        "elo_home": 1632.8,
+        "elo_away": 1299.0,
+        "locked": "2026-12-08"
+      },
+      {
+        "gameday": "2026-12-13",
+        "home": "LV",
+        "away": "LAC",
+        "elo_home": 1402.5,
+        "elo_away": 1349.6,
+        "locked": "2026-12-08"
+      },
+      {
+        "gameday": "2026-12-13",
+        "home": "SF",
+        "away": "LA",
+        "elo_home": 1702.8,
+        "elo_away": 1618.8,
+        "locked": "2026-12-08"
+      },
+      {
+        "gameday": "2026-12-13",
+        "home": "SEA",
+        "away": "NYG",
+        "elo_home": 1656.3,
+        "elo_away": 1485.0,
+        "locked": "2026-12-08"
+      },
+      {
+        "gameday": "2026-12-13",
+        "home": "GB",
+        "away": "BUF",
+        "elo_home": 1551.6,
+        "elo_away": 1710.4,
+        "locked": "2026-12-08"
+      },
+      {
+        "gameday": "2026-12-14",
+        "home": "JAX",
+        "away": "PIT",
+        "elo_home": 1609.4,
+        "elo_away": 1581.8,
+        "locked": "2026-12-08"
       }
     ]
   }
