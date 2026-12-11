@@ -347,18 +347,96 @@ function render(){
 }
 
 
+// The official 2026-27 playoff schedule supplies placeholders before opponents advance.
+const cfpSeeds={'61':1,'254':2,'87':3,'154':4,'251':5,'2633':6,'2390':7,'252':8,'84':9,'2641':10,'2294':11,'68':12};
+const cfpSchedule=[{"id":"401874295","date":"2026-12-19T01:00Z","season":{"year":2026,"type":3,"slug":"post-season"},"week":{"number":1},"links":[{"language":"en-US","rel":["summary","desktop","event"],"href":"https://www.espn.com/college-football/game/_/gameId/401874295/indiana-byu","text":"Gamecast","shortText":"Gamecast","isExternal":false,"isPremium":false}],"competitions":[{"id":"401874295","date":"2026-12-19T01:00Z","status":{"clock":0.0,"displayClock":"0:00","period":0,"type":{"id":"1","name":"STATUS_SCHEDULED","state":"pre","completed":false,"description":"Scheduled","detail":"Fri, December 18th at 8:00 PM EST","shortDetail":"12/18 - 8:00 PM EST"}},"venue":{"id":"3801","fullName":"LaVell Edwards Stadium","address":{"city":"Provo","state":"UT","country":"USA"},"indoor":false},"notes":[{"type":"event","headline":"College Football Playoff First Round Game"}],"broadcasts":[{"market":"national","names":["ESPN"]}],"geoBroadcasts":[{"type":{"id":"1","shortName":"TV"},"market":{"id":"1","type":"National"},"media":{"shortName":"ESPN","logo":"https://a.espncdn.com/guid/335fd2d2-97b9-336b-81ee-573eb6bdcffc/logos/default.png","darkLogo":""},"lang":"en","region":"us"}],"competitors":[{"homeAway":"home","team":{"id":"252","abbreviation":"BYU","displayName":"BYU Cougars","shortDisplayName":"BYU"},"curatedRank":{"current":8}},{"homeAway":"away","team":{"id":"84","abbreviation":"IU","displayName":"Indiana Hoosiers","shortDisplayName":"Indiana"},"curatedRank":{"current":9}}]}]},{"id":"401874296","date":"2026-12-19T17:00Z","season":{"year":2026,"type":3,"slug":"post-season"},"week":{"number":1},"links":[{"language":"en-US","rel":["summary","desktop","event"],"href":"https://www.espn.com/college-football/game/_/gameId/401874296/iowa-tennessee","text":"Gamecast","shortText":"Gamecast","isExternal":false,"isPremium":false}],"competitions":[{"id":"401874296","date":"2026-12-19T17:00Z","status":{"clock":0.0,"displayClock":"0:00","period":0,"type":{"id":"1","name":"STATUS_SCHEDULED","state":"pre","completed":false,"description":"Scheduled","detail":"Sat, December 19th at 12:00 PM EST","shortDetail":"12/19 - 12:00 PM EST"}},"venue":{"id":"3853","fullName":"Neyland Stadium","address":{"city":"Knoxville","state":"TN","country":"USA"},"indoor":false},"notes":[{"type":"event","headline":"College Football Playoff First Round Game"}],"broadcasts":[{"market":"national","names":["ABC","ESPN"]}],"geoBroadcasts":[{"type":{"id":"1","shortName":"TV"},"market":{"id":"1","type":"National"},"media":{"shortName":"ABC","logo":"https://a.espncdn.com/guid/2acff74d-269f-36ac-96eb-9c66f8ba52ff/logos/default.png","darkLogo":"https://a.espncdn.com/guid/2acff74d-269f-36ac-96eb-9c66f8ba52ff/logos/default-dark.png"},"lang":"en","region":"us"},{"type":{"id":"1","shortName":"TV"},"market":{"id":"1","type":"National"},"media":{"shortName":"ESPN","logo":"https://a.espncdn.com/guid/335fd2d2-97b9-336b-81ee-573eb6bdcffc/logos/default.png","darkLogo":""},"lang":"en","region":"us"}],"competitors":[{"homeAway":"home","team":{"id":"2633","abbreviation":"TENN","displayName":"Tennessee Volunteers","shortDisplayName":"Tennessee"},"curatedRank":{"current":6}},{"homeAway":"away","team":{"id":"2294","abbreviation":"IOWA","displayName":"Iowa Hawkeyes","shortDisplayName":"Iowa"},"curatedRank":{"current":11}}]}]},{"id":"401874297","date":"2026-12-19T20:30Z","season":{"year":2026,"type":3,"slug":"post-season"},"week":{"number":1},"links":[{"language":"en-US","rel":["summary","desktop","event"],"href":"https://www.espn.com/college-football/game/_/gameId/401874297/boise-st-texas","text":"Gamecast","shortText":"Gamecast","isExternal":false,"isPremium":false}],"competitions":[{"id":"401874297","date":"2026-12-19T20:30Z","status":{"clock":0.0,"displayClock":"0:00","period":0,"type":{"id":"1","name":"STATUS_SCHEDULED","state":"pre","completed":false,"description":"Scheduled","detail":"Sat, December 19th at 3:30 PM EST","shortDetail":"12/19 - 3:30 PM EST"}},"venue":{"id":"3910","fullName":"DKR-Texas Memorial Stadium","address":{"city":"Austin","state":"TX","country":"USA"},"indoor":false},"notes":[{"type":"event","headline":"College Football Playoff First Round Game"}],"broadcasts":[{"market":"national","names":["TNT"]}],"geoBroadcasts":[{"type":{"id":"1","shortName":"TV"},"market":{"id":"1","type":"National"},"media":{"shortName":"TNT"},"lang":"en","region":"us"}],"competitors":[{"homeAway":"home","team":{"id":"251","abbreviation":"TEX","displayName":"Texas Longhorns","shortDisplayName":"Texas"},"curatedRank":{"current":5}},{"homeAway":"away","team":{"id":"68","abbreviation":"BOIS","displayName":"Boise State Broncos","shortDisplayName":"Boise St"},"curatedRank":{"current":12}}]}]},{"id":"401874298","date":"2026-12-20T00:30Z","season":{"year":2026,"type":3,"slug":"post-season"},"week":{"number":1},"links":[{"language":"en-US","rel":["summary","desktop","event"],"href":"https://www.espn.com/college-football/game/_/gameId/401874298/texas-tech-miami","text":"Gamecast","shortText":"Gamecast","isExternal":false,"isPremium":false}],"competitions":[{"id":"401874298","date":"2026-12-20T00:30Z","status":{"clock":0.0,"displayClock":"0:00","period":0,"type":{"id":"1","name":"STATUS_SCHEDULED","state":"pre","completed":false,"description":"Scheduled","detail":"Sat, December 19th at 7:30 PM EST","shortDetail":"12/19 - 7:30 PM EST"}},"venue":{"id":"3948","fullName":"Hard Rock Stadium","address":{"city":"Miami Gardens","state":"FL","country":"USA"},"indoor":false},"notes":[{"type":"event","headline":"College Football Playoff First Round Game"}],"broadcasts":[{"market":"national","names":["TNT"]}],"geoBroadcasts":[{"type":{"id":"1","shortName":"TV"},"market":{"id":"1","type":"National"},"media":{"shortName":"TNT"},"lang":"en","region":"us"}],"competitors":[{"homeAway":"home","team":{"id":"2390","abbreviation":"MIA","displayName":"Miami Hurricanes","shortDisplayName":"Miami"},"curatedRank":{"current":7}},{"homeAway":"away","team":{"id":"2641","abbreviation":"TTU","displayName":"Texas Tech Red Raiders","shortDisplayName":"Texas Tech"},"curatedRank":{"current":10}}]}]},{"id":"401874299","date":"2026-12-31T00:30Z","season":{"year":2026,"type":3,"slug":"post-season"},"week":{"number":1},"links":[{"language":"en-US","rel":["summary","desktop","event"],"href":"https://www.espn.com/college-football/game/_/gameId/401874299/tbd-utah","text":"Gamecast","shortText":"Gamecast","isExternal":false,"isPremium":false}],"competitions":[{"id":"401874299","date":"2026-12-31T00:30Z","status":{"clock":0.0,"displayClock":"0:00","period":0,"type":{"id":"1","name":"STATUS_SCHEDULED","state":"pre","completed":false,"description":"Scheduled","detail":"Wed, December 30th at 7:30 PM EST","shortDetail":"12/30 - 7:30 PM EST"}},"venue":{"id":"3970","fullName":"State Farm Stadium","address":{"city":"Glendale","state":"AZ","country":"USA"},"indoor":true},"notes":[{"type":"event","headline":"College Football Playoff Quarterfinal at the Vrbo Fiesta Bowl"}],"broadcasts":[{"market":"national","names":["TNT"]}],"geoBroadcasts":[{"type":{"id":"1","shortName":"TV"},"market":{"id":"1","type":"National"},"media":{"shortName":"TNT"},"lang":"en","region":"us"}],"competitors":[{"homeAway":"home","team":{"id":"254","abbreviation":"UTAH","displayName":"Utah Utes","shortDisplayName":"Utah"},"curatedRank":{"current":2}},{"homeAway":"away","team":{"id":"-2","abbreviation":"TBD","displayName":"TBD","shortDisplayName":"TBD"},"curatedRank":{"current":99}}]}]},{"id":"401874320","date":"2027-01-01T17:00Z","season":{"year":2026,"type":3,"slug":"post-season"},"week":{"number":1},"links":[{"language":"en-US","rel":["summary","desktop","event"],"href":"https://www.espn.com/college-football/game/_/gameId/401874320/tbd-notre-dame","text":"Gamecast","shortText":"Gamecast","isExternal":false,"isPremium":false}],"competitions":[{"id":"401874320","date":"2027-01-01T17:00Z","status":{"clock":0.0,"displayClock":"0:00","period":0,"type":{"id":"1","name":"STATUS_SCHEDULED","state":"pre","completed":false,"description":"Scheduled","detail":"Fri, January 1st at 12:00 PM EST","shortDetail":"1/1 - 12:00 PM EST"}},"venue":{"id":"3687","fullName":"AT&T Stadium","address":{"city":"Arlington","state":"TX","country":"USA"},"indoor":true},"notes":[{"type":"event","headline":"College Football Playoff Quarterfinal at the Goodyear Cotton Bowl Classic"}],"broadcasts":[{"market":"national","names":["TNT"]}],"geoBroadcasts":[{"type":{"id":"1","shortName":"TV"},"market":{"id":"1","type":"National"},"media":{"shortName":"TNT"},"lang":"en","region":"us"}],"competitors":[{"homeAway":"home","team":{"id":"87","abbreviation":"ND","displayName":"Notre Dame Fighting Irish","shortDisplayName":"Notre Dame"},"curatedRank":{"current":3}},{"homeAway":"away","team":{"id":"-2","abbreviation":"TBD","displayName":"TBD","shortDisplayName":"TBD"},"curatedRank":{"current":99}}]}]},{"id":"401874342","date":"2027-01-01T21:00Z","season":{"year":2026,"type":3,"slug":"post-season"},"week":{"number":1},"links":[{"language":"en-US","rel":["summary","desktop","event"],"href":"https://www.espn.com/college-football/game/_/gameId/401874342/tbd-georgia","text":"Gamecast","shortText":"Gamecast","isExternal":false,"isPremium":false}],"competitions":[{"id":"401874342","date":"2027-01-01T21:00Z","status":{"clock":0.0,"displayClock":"0:00","period":0,"type":{"id":"1","name":"STATUS_SCHEDULED","state":"pre","completed":false,"description":"Scheduled","detail":"Fri, January 1st at 4:00 PM EST","shortDetail":"1/1 - 4:00 PM EST"}},"venue":{"id":"5348","fullName":"Mercedes-Benz Stadium","address":{"city":"Atlanta","state":"GA","country":"USA"},"indoor":true},"notes":[{"type":"event","headline":"College Football Playoff Quarterfinal at the Chick-fil-A Peach Bowl"}],"broadcasts":[{"market":"national","names":["ABC","ESPN"]}],"geoBroadcasts":[{"type":{"id":"1","shortName":"TV"},"market":{"id":"1","type":"National"},"media":{"shortName":"ABC","logo":"https://a.espncdn.com/guid/2acff74d-269f-36ac-96eb-9c66f8ba52ff/logos/default.png","darkLogo":"https://a.espncdn.com/guid/2acff74d-269f-36ac-96eb-9c66f8ba52ff/logos/default-dark.png"},"lang":"en","region":"us"},{"type":{"id":"1","shortName":"TV"},"market":{"id":"1","type":"National"},"media":{"shortName":"ESPN","logo":"https://a.espncdn.com/guid/335fd2d2-97b9-336b-81ee-573eb6bdcffc/logos/default.png","darkLogo":""},"lang":"en","region":"us"}],"competitors":[{"homeAway":"home","team":{"id":"61","abbreviation":"UGA","displayName":"Georgia Bulldogs","shortDisplayName":"Georgia"},"curatedRank":{"current":1}},{"homeAway":"away","team":{"id":"-2","abbreviation":"TBD","displayName":"TBD","shortDisplayName":"TBD"},"curatedRank":{"current":99}}]}]},{"id":"401874321","date":"2027-01-02T01:00Z","season":{"year":2026,"type":3,"slug":"post-season"},"week":{"number":1},"links":[{"language":"en-US","rel":["summary","desktop","event"],"href":"https://www.espn.com/college-football/game/_/gameId/401874321/tbd-wake-forest","text":"Gamecast","shortText":"Gamecast","isExternal":false,"isPremium":false}],"competitions":[{"id":"401874321","date":"2027-01-02T01:00Z","status":{"clock":0.0,"displayClock":"0:00","period":0,"type":{"id":"1","name":"STATUS_SCHEDULED","state":"pre","completed":false,"description":"Scheduled","detail":"Fri, January 1st at 8:00 PM EST","shortDetail":"1/1 - 8:00 PM EST"}},"venue":{"id":"1056","fullName":"Rose Bowl","address":{"city":"Pasadena","state":"CA","country":"USA"},"indoor":false},"notes":[{"type":"event","headline":"College Football Playoff Quarterfinal at the Rose Bowl Presented by Prudential"}],"broadcasts":[{"market":"national","names":["ESPN"]}],"geoBroadcasts":[{"type":{"id":"1","shortName":"TV"},"market":{"id":"1","type":"National"},"media":{"shortName":"ESPN","logo":"https://a.espncdn.com/guid/335fd2d2-97b9-336b-81ee-573eb6bdcffc/logos/default.png","darkLogo":""},"lang":"en","region":"us"}],"competitors":[{"homeAway":"home","team":{"id":"154","abbreviation":"WAKE","displayName":"Wake Forest Demon Deacons","shortDisplayName":"Wake Forest"},"curatedRank":{"current":4}},{"homeAway":"away","team":{"id":"-2","abbreviation":"TBD","displayName":"TBD","shortDisplayName":"TBD"},"curatedRank":{"current":99}}]}]},{"id":"401874300","date":"2027-01-15T00:30Z","season":{"year":2026,"type":3,"slug":"post-season"},"week":{"number":1},"links":[{"language":"en-US","rel":["summary","desktop","event"],"href":"https://www.espn.com/college-football/game/_/gameId/401874300/tbd-tbd","text":"Gamecast","shortText":"Gamecast","isExternal":false,"isPremium":false}],"competitions":[{"id":"401874300","date":"2027-01-15T00:30Z","status":{"clock":0.0,"displayClock":"0:00","period":0,"type":{"id":"1","name":"STATUS_SCHEDULED","state":"pre","completed":false,"description":"Scheduled","detail":"Thu, January 14th at 7:30 PM EST","shortDetail":"1/14 - 7:30 PM EST"}},"venue":{"id":"3948","fullName":"Hard Rock Stadium","address":{"city":"Miami Gardens","state":"FL","country":"USA"},"indoor":false},"notes":[{"type":"event","headline":"College Football Playoff Semifinal at the Capital One Orange Bowl"}],"broadcasts":[{"market":"national","names":["TNT"]}],"geoBroadcasts":[{"type":{"id":"1","shortName":"TV"},"market":{"id":"1","type":"National"},"media":{"shortName":"TNT"},"lang":"en","region":"us"}],"competitors":[{"homeAway":"home","team":{"id":"-1","abbreviation":"TBD","displayName":"TBD","shortDisplayName":"TBD"},"curatedRank":{"current":99}},{"homeAway":"away","team":{"id":"-2","abbreviation":"TBD","displayName":"TBD","shortDisplayName":"TBD"},"curatedRank":{"current":99}}]}]},{"id":"401874301","date":"2027-01-16T00:30Z","season":{"year":2026,"type":3,"slug":"post-season"},"week":{"number":1},"links":[{"language":"en-US","rel":["summary","desktop","event"],"href":"https://www.espn.com/college-football/game/_/gameId/401874301/tbd-tbd","text":"Gamecast","shortText":"Gamecast","isExternal":false,"isPremium":false}],"competitions":[{"id":"401874301","date":"2027-01-16T00:30Z","status":{"clock":0.0,"displayClock":"0:00","period":0,"type":{"id":"1","name":"STATUS_SCHEDULED","state":"pre","completed":false,"description":"Scheduled","detail":"Fri, January 15th at 7:30 PM EST","shortDetail":"1/15 - 7:30 PM EST"}},"venue":{"id":"3493","fullName":"Caesars Superdome","address":{"city":"New Orleans","state":"LA","country":"USA"},"indoor":true},"notes":[{"type":"event","headline":"College Football Playoff Semifinal at the Allstate Sugar Bowl"}],"broadcasts":[{"market":"national","names":["ABC","ESPN"]}],"geoBroadcasts":[{"type":{"id":"1","shortName":"TV"},"market":{"id":"1","type":"National"},"media":{"shortName":"ABC","logo":"https://a.espncdn.com/guid/2acff74d-269f-36ac-96eb-9c66f8ba52ff/logos/default.png","darkLogo":"https://a.espncdn.com/guid/2acff74d-269f-36ac-96eb-9c66f8ba52ff/logos/default-dark.png"},"lang":"en","region":"us"},{"type":{"id":"1","shortName":"TV"},"market":{"id":"1","type":"National"},"media":{"shortName":"ESPN","logo":"https://a.espncdn.com/guid/335fd2d2-97b9-336b-81ee-573eb6bdcffc/logos/default.png","darkLogo":""},"lang":"en","region":"us"}],"competitors":[{"homeAway":"home","team":{"id":"-1","abbreviation":"TBD","displayName":"TBD","shortDisplayName":"TBD"},"curatedRank":{"current":99}},{"homeAway":"away","team":{"id":"-2","abbreviation":"TBD","displayName":"TBD","shortDisplayName":"TBD"},"curatedRank":{"current":99}}]}]},{"id":"401874322","date":"2027-01-26T00:30Z","season":{"year":2026,"type":3,"slug":"post-season"},"week":{"number":1},"links":[{"language":"en-US","rel":["summary","desktop","event"],"href":"https://www.espn.com/college-football/game/_/gameId/401874322/tbd-tbd","text":"Gamecast","shortText":"Gamecast","isExternal":false,"isPremium":false}],"competitions":[{"id":"401874322","date":"2027-01-26T00:30Z","status":{"clock":0.0,"displayClock":"0:00","period":0,"type":{"id":"1","name":"STATUS_SCHEDULED","state":"pre","completed":false,"description":"Scheduled","detail":"Mon, January 25th at 7:30 PM EST","shortDetail":"1/25 - 7:30 PM EST"}},"venue":{"id":"6501","fullName":"Allegiant Stadium","address":{"city":"Las Vegas","state":"NV","country":"USA"},"indoor":true},"notes":[{"type":"event","headline":"College Football Playoff National Championship Presented by AT&T"}],"broadcasts":[{"market":"national","names":["ABC","ESPN"]}],"geoBroadcasts":[{"type":{"id":"1","shortName":"TV"},"market":{"id":"1","type":"National"},"media":{"shortName":"ABC","logo":"https://a.espncdn.com/guid/2acff74d-269f-36ac-96eb-9c66f8ba52ff/logos/default.png","darkLogo":"https://a.espncdn.com/guid/2acff74d-269f-36ac-96eb-9c66f8ba52ff/logos/default-dark.png"},"lang":"en","region":"us"},{"type":{"id":"1","shortName":"TV"},"market":{"id":"1","type":"National"},"media":{"shortName":"ESPN","logo":"https://a.espncdn.com/guid/335fd2d2-97b9-336b-81ee-573eb6bdcffc/logos/default.png","darkLogo":""},"lang":"en","region":"us"}],"competitors":[{"homeAway":"home","team":{"id":"-1","abbreviation":"TBD","displayName":"TBD","shortDisplayName":"TBD"},"curatedRank":{"current":99}},{"homeAway":"away","team":{"id":"-2","abbreviation":"TBD","displayName":"TBD","shortDisplayName":"TBD"},"curatedRank":{"current":99}}]}]}];
+const cfpDailyFeeds=new Map();
+let cfpPartial=false;
+const cfpPath='football/college-football';
+function cfpActive(){return Date.now()>=Date.parse('2026-12-06T00:00:00-05:00')&&Date.now()<Date.parse('2027-01-29T00:00:00-05:00')}
+function isCFP(e){return cfpSchedule.some(game=>String(game.id)===String(e.id))}
+function cfpRound(e){
+ const label=(comp(e)?.notes||[]).map(note=>note.headline||'').join(' ');
+ return /National Championship/i.test(label)?3:/Semifinal/i.test(label)?2:/Quarterfinal/i.test(label)?1:0;
+}
+function cfpEvents(){
+ const loaded=[...cfpDailyFeeds.values()].map(feed=>feed.payload);
+ return mergeEvents([{events:cfpSchedule},...loaded]);
+}
+function cfpPlaceholder(e,c){
+ const home=comp(e)?.competitors?.find(team=>team.homeAway==='home');
+ const seed=cfpSeeds[home?.team?.id];
+ if(cfpRound(e)===1)return {1:'Winner of 8 / 9',2:'Winner of 7 / 10',3:'Winner of 6 / 11',4:'Winner of 5 / 12'}[seed]||'First-round winner';
+ return cfpRound(e)===2?'Quarterfinal winner':'Semifinal winner';
+}
+function cfpCard(e,events){
+ const sides=(comp(e)?.competitors||[]).slice().sort((a,b)=>(a.homeAway==='home')-(b.homeAway==='home'));
+ const rows=sides.map(c=>{
+  const known=Number(c.team?.id)>0,seed=cfpSeeds[c.team?.id];
+  const label=known?teamLink(c.team.shortDisplayName||c.team.displayName,cfpPath,c.team.id):esc(cfpPlaceholder(e,c));
+  const ranking=seed?`<small class="rank" aria-label="CFP seed ${seed}">${seed}</small>`:'';
+  return `<div class="minirow"><span>${ranking}${label}</span>${noSpoilers||!known?'':`<strong>${gameScore(e,c)}</strong>`}</div>`;
+ }).join('');
+ const headline=(comp(e)?.notes||[]).map(note=>note.headline||'').join(' ').replace(/^College Football Playoff (Quarterfinal|Semifinal) at the /,'').replace(/^College Football Playoff /,'');
+ return `<article class="minigame"><div class="minimeta"><div class="ministatus">${gameHeading(e,cfpPath,'● ')}</div></div>${rows}<div class="details">${esc(headline)}${comp(e)?.venue?.fullName?' · '+esc(comp(e).venue.fullName):''}</div>${gameFooter(e,cfpPath,events)}</article>`;
+}
+function cfpMarkup(){
+ const events=cfpEvents().filter(e=>!noSpoilers||((isFinal(e)||isLive(e))&&eventTime(e)<=Date.now()));
+ if(!cfpActive()||!events.length)return '';
+ const names=['First Round','Quarterfinals','Semifinals','Championship'];
+ const rounds=names.map((name,index)=>({name,index,events:events.filter(e=>cfpRound(e)===index).sort(chronological)}));
+ if(!noSpoilers){
+  const active=rounds.find(round=>round.events.some(e=>!isFinal(e)));
+  if(active)rounds.sort((a,b)=>Number(b.index===active.index)-Number(a.index===active.index)||a.index-b.index);
+ }
+
+ const body=rounds.filter(round=>round.events.length).map(round=>`<div class="cfp-round"><h3>${round.name}</h3><div class="leaguegames">${round.events.map(e=>cfpCard(e,events)).join('')}</div></div>`).join('');
+ const notice=cfpPartial?'<p class="details" role="status">Some playoff updates are unavailable. Retrying automatically.</p>':'';
+ return `<section class="leagueboard cfp-panel" id="cfp-panel"><div class="leagueheading"><h2><a href="https://collegefootballplayoff.com/sports/2026/8/9/bracket" target="_blank" rel="noopener noreferrer">College Football Playoff</a></h2></div>${body}${notice}</section>`;
+}
+async function loadCFP(afterFavorites=Promise.resolve()){
+ if(!cfpActive())return;
+ await afterFavorites;
+ const dates=[...new Set(cfpSchedule.map(e=>mlbDate(e).replace(/-/g,'')))];
+ let failed=false;
+ async function worker(){
+  while(dates.length){
+   const day=dates.shift(),cached=cfpDailyFeeds.get(day);
+   const near=cfpSchedule.some(e=>mlbDate(e).replace(/-/g,'')===day&&Math.abs(eventTime(e)-Date.now())<86400000);
+   const ttl=near?60000:3600000;
+   if(cached&&Date.now()-cached.loaded<ttl)continue;
+   try{
+    const payload=await fetchJSON(`https://site.api.espn.com/apis/site/v2/sports/${cfpPath}/scoreboard?limit=200&dates=${day}`);
+    if(!Array.isArray(payload.events))throw Error('Invalid playoff feed');
+    const current=payload.events.filter(isCFP);
+    const expected=cfpSchedule.filter(e=>mlbDate(e).replace(/-/g,'')===day).length;
+    const partial=current.length<expected;
+    if(partial)failed=true;
+    const events=partial?mergeEvents([cached?.payload||{events:[]},{events:current}]):current;
+    cfpDailyFeeds.set(day,{payload:{events},loaded:partial?0:Date.now()});
+   }catch{failed=true}
+   scheduleRender();
+  }
+ }
+ await Promise.allSettled([worker(),worker(),worker()]);
+ cfpPartial=failed;
+ renderLeagues();
+}
+
 const leagues=[
  {name:'MLB',path:'baseball/mlb',standings:'https://www.mlb.com/standings'},
  {name:'NCAAF Top 25',path:'football/college-football',ranked:true,standings:'https://www.espn.com/college-football/standings'},
  {name:'NFL',path:'football/nfl',standings:'https://www.espn.com/nfl/standings'},
- {name:'NCAAM Top 25',path:'basketball/mens-college-basketball',ranked:true,rankedGroup:'50',windowDays:4,standings:'https://www.espn.com/mens-college-basketball/standings'}
+ {name:'NCAAM Top 25',path:'basketball/mens-college-basketball',ranked:true,rankedGroup:'50',windowDays:4,standings:'https://www.espn.com/mens-college-basketball/standings'},
+ {name:'CFP',path:cfpPath,playoff:true}
 ];
 let leagueData=[],selectedLeague=-1;
 function leagueEvents(i){
  const l=leagues[i];
- return (leagueData[i]?.events||[]).filter(e=>!noSpoilers||((isFinal(e)||isLive(e))&&eventTime(e)<=Date.now())).filter(e=>!l.ranked||(comp(e)?.competitors||[]).some(c=>c.curatedRank?.current>=1&&c.curatedRank.current<=25));
+ return (leagueData[i]?.events||[]).filter(e=>l.path!==cfpPath||!isCFP(e)).filter(e=>!noSpoilers||((isFinal(e)||isLive(e))&&eventTime(e)<=Date.now())).filter(e=>!l.ranked||(comp(e)?.competitors||[]).some(c=>c.curatedRank?.current>=1&&c.curatedRank.current<=25));
 }
 function leagueHidden(i){
+ if(leagues[i]?.playoff)return !cfpMarkup();
  const d=leagueData[i];
  if(!d||d.loading||d.error||d.partial||d.stale||!Array.isArray(d.events))return false;
  if(leagues[i]?.path!=='baseball/mlb')return leagueEvents(i).length===0;
@@ -370,9 +448,9 @@ function orderedLeagues(){
  const rotation=['football/college-football','football/nfl','basketball/mens-college-basketball'];
  const first=weekday==='Fri'||weekday==='Sat'?0:weekday==='Sun'||weekday==='Mon'?1:2;
  const paths=rotation.slice(first).concat(rotation.slice(0,first));
- return leagues.map((league,index)=>({league,index})).sort((a,b)=>{
+ return leagues.map((league,index)=>({league,index})).filter(({league})=>!league.playoff||cfpActive()).sort((a,b)=>{
   const rank=path=>paths.includes(path)?paths.indexOf(path):paths.length;
-  return rank(a.league.path)-rank(b.league.path)||a.index-b.index;
+  return (a.league.playoff?-1:rank(a.league.path))-(b.league.playoff?-1:rank(b.league.path))||a.index-b.index;
  });
 }
 function leagueFilters(){
@@ -438,6 +516,7 @@ function renderLeagues(){
  leagueFilters();
  setHTML('#league-scores',orderedLeagues().map(({league:l,index:i})=>{
   if(leagueHidden(i)||(selectedLeague!==-1&&selectedLeague!==i))return '';
+  if(l.playoff)return cfpMarkup();
   const d=leagueData[i];
   const events=leagueEvents(i);
   const cards=items=>items.map(e=>`<article class="minigame"><div class="minimeta"><div class="ministatus ${isLive(e)&&!noSpoilers?'live':''}">${gameHeading(e,l.path,'● ')}</div></div>${(comp(e)?.competitors||[]).slice().sort((a,b)=>(a.homeAway==='home')-(b.homeAway==='home')).map(c=>`<div class="minirow"><span>${competitorRank(c,l)}${eloLabel(e,c,l.path)}${teamLink(c.team?.shortDisplayName||c.team?.displayName,l.path,c.team?.id)}${competitorRecord(c)?` <small class="minirecord">(${esc(competitorRecord(c))})</small>`:''}</span>${noSpoilers?'':`<strong>${gameScore(e,c)}</strong>`}</div>`).join('')}${gameFooter(e,l.path,d.events)}</article>`).join('');
@@ -459,6 +538,7 @@ function mergeEvents(feeds){return [...new Map(feeds.flatMap(d=>d.events||[]).ma
 function retainOnFailure(previous){return previous?.events?{...previous,error:false,partial:true,stale:true}:{error:true}}
 async function loadLeagues(afterFavorites=Promise.resolve()){
  await Promise.allSettled(leagues.map(async(l,i)=>{
+  if(l.playoff)return;
   const previous=leagueData[i];
   try{
    let url=`https://site.api.espn.com/apis/site/v2/sports/${l.path}/scoreboard?limit=200`;
@@ -574,7 +654,7 @@ async function load(){
  try{
   updateToday();
   const favorites=teams.map(loadTeam);
-  const results=await Promise.allSettled([loadLeagues(Promise.allSettled(favorites)),...favorites]);
+  const results=await Promise.allSettled([loadLeagues(Promise.allSettled(favorites)),loadCFP(Promise.allSettled(favorites)),...favorites]);
   if(results.some(r=>r.status==='rejected'))throw Error('Unable to render scores');
   syncTeamScores();
   render();renderLeagues();
