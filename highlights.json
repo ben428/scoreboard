@@ -99,6 +99,17 @@
       ],
       "videoId": "0S07vBG7xRo"
     },
+    "basketball/mens-college-basketball:401906797": {
+      "channelId": "UCAcXdiimhsuivSn2PxtsRFw",
+      "date": "2026-12-12T23:30Z",
+      "eventId": "401906797",
+      "sport": "basketball/mens-college-basketball",
+      "teamIds": [
+        "269",
+        "344"
+      ],
+      "videoId": "nFAIyDnlyFY"
+    },
     "basketball/mens-college-basketball:401906808": {
       "channelId": "UC0hy7TcR1gGD8nQBqrF2FaA",
       "date": "2026-12-02T02:00Z",
@@ -176,6 +187,17 @@
       ],
       "videoId": "Ig53aVAvC6c"
     },
+    "basketball/mens-college-basketball:401906872": {
+      "channelId": "UCiWLfSweyRNmLpgEHekhoAg",
+      "date": "2026-12-12T22:50Z",
+      "eventId": "401906872",
+      "sport": "basketball/mens-college-basketball",
+      "teamIds": [
+        "2390",
+        "251"
+      ],
+      "videoId": "tUHx0wtlQis"
+    },
     "basketball/mens-college-basketball:401909497": {
       "channelId": "UCqQo7ewe87aYAe7ub5UqXMw",
       "date": "2026-12-05T18:00Z",
@@ -219,6 +241,17 @@
         "311"
       ],
       "videoId": "0WZ2otCmFGg"
+    },
+    "basketball/mens-college-basketball:401909510": {
+      "channelId": "UCAcXdiimhsuivSn2PxtsRFw",
+      "date": "2026-12-12T23:30Z",
+      "eventId": "401909510",
+      "sport": "basketball/mens-college-basketball",
+      "teamIds": [
+        "139",
+        "305"
+      ],
+      "videoId": "v8W-Jk3IAGE"
     },
     "basketball/mens-college-basketball:401909518": {
       "channelId": "UCAcXdiimhsuivSn2PxtsRFw",
@@ -352,6 +385,17 @@
       ],
       "videoId": "AniKBM0JiSA"
     },
+    "basketball/mens-college-basketball:401909549": {
+      "channelId": "UCAcXdiimhsuivSn2PxtsRFw",
+      "date": "2026-12-12T23:00Z",
+      "eventId": "401909549",
+      "sport": "basketball/mens-college-basketball",
+      "teamIds": [
+        "2229",
+        "2752"
+      ],
+      "videoId": "wjba_3sDhas"
+    },
     "basketball/mens-college-basketball:401909557": {
       "channelId": "UC0hy7TcR1gGD8nQBqrF2FaA",
       "date": "2026-12-06T00:00Z",
@@ -462,6 +506,17 @@
       ],
       "videoId": "HSsa-c_o1b0"
     },
+    "basketball/mens-college-basketball:401909722": {
+      "channelId": "UC0hy7TcR1gGD8nQBqrF2FaA",
+      "date": "2026-12-12T22:00Z",
+      "eventId": "401909722",
+      "sport": "basketball/mens-college-basketball",
+      "teamIds": [
+        "183",
+        "2385"
+      ],
+      "videoId": "0vwLZ-EOcPQ"
+    },
     "basketball/mens-college-basketball:401909731": {
       "channelId": "UC0hy7TcR1gGD8nQBqrF2FaA",
       "date": "2026-12-02T02:00Z",
@@ -515,7 +570,7 @@
         "12",
         "2635"
       ],
-      "videoId": "h6V9I3GViqA"
+      "videoId": "DzFYpj8CF24"
     },
     "basketball/mens-college-basketball:401909754": {
       "channelId": "UCLnfOCTbfqMy_3ah8OmTHEQ",
@@ -561,6 +616,17 @@
       ],
       "videoId": "n-dizMpWgJQ"
     },
+    "basketball/mens-college-basketball:401909766": {
+      "channelId": "UCLnfOCTbfqMy_3ah8OmTHEQ",
+      "date": "2026-12-13T02:00Z",
+      "eventId": "401909766",
+      "sport": "basketball/mens-college-basketball",
+      "teamIds": [
+        "2110",
+        "38"
+      ],
+      "videoId": "ZanrhvW8rkI"
+    },
     "basketball/mens-college-basketball:401909777": {
       "channelId": "UCLnfOCTbfqMy_3ah8OmTHEQ",
       "date": "2026-12-06T01:00Z",
@@ -604,6 +670,17 @@
         "2305"
       ],
       "videoId": "HSkkCfc_71s"
+    },
+    "basketball/mens-college-basketball:401909792": {
+      "channelId": "UCAcXdiimhsuivSn2PxtsRFw",
+      "date": "2026-12-13T01:00Z",
+      "eventId": "401909792",
+      "sport": "basketball/mens-college-basketball",
+      "teamIds": [
+        "2305",
+        "41"
+      ],
+      "videoId": "SAuCAU61FUg"
     },
     "basketball/mens-college-basketball:401909801": {
       "channelId": "UCqQo7ewe87aYAe7ub5UqXMw",
@@ -713,18 +790,7 @@
         "2116",
         "84"
       ],
-      "videoId": "MdiGYh4Q85k"
-    },
-    "basketball/mens-college-basketball:401916308": {
-      "channelId": "UC93aXowsPvStnLBpOLy1Lqg",
-      "date": "2026-11-29T01:00Z",
-      "eventId": "401916308",
-      "sport": "basketball/mens-college-basketball",
-      "teamIds": [
-        "135",
-        "25"
-      ],
-      "videoId": "BJSyN6jTm_4"
+      "videoId": "7gSiVPHWWoc"
     },
     "basketball/mens-college-basketball:401916320": {
       "channelId": "UC93aXowsPvStnLBpOLy1Lqg",
@@ -856,7 +922,7 @@
         "228",
         "2628"
       ],
-      "videoId": "es8VMQH7xVA"
+      "videoId": "kl0Odp196W8"
     },
     "basketball/mens-college-basketball:401918951": {
       "channelId": "UCqZQlzSHbVJrwrn5XvzrzcA",
@@ -957,17 +1023,6 @@
       ],
       "videoId": "Of6ePu5Dl1c"
     },
-    "basketball/mens-college-basketball:401919851": {
-      "channelId": "UC0hy7TcR1gGD8nQBqrF2FaA",
-      "date": "2026-11-29T01:00Z",
-      "eventId": "401919851",
-      "sport": "basketball/mens-college-basketball",
-      "teamIds": [
-        "284",
-        "87"
-      ],
-      "videoId": "w0byHTcdr0E"
-    },
     "basketball/mens-college-basketball:401920162": {
       "channelId": "UCLnfOCTbfqMy_3ah8OmTHEQ",
       "date": "2026-12-12T21:30Z",
@@ -977,7 +1032,7 @@
         "2239",
         "252"
       ],
-      "videoId": "yxledlfBW1M"
+      "videoId": "W9jDwUbY-U8"
     },
     "basketball/mens-college-basketball:401920311": {
       "channelId": "UC0hy7TcR1gGD8nQBqrF2FaA",
@@ -1089,17 +1144,6 @@
       ],
       "videoId": "8fSocI9T3AI"
     },
-    "basketball/mens-college-basketball:401920536": {
-      "channelId": "UCiWLfSweyRNmLpgEHekhoAg",
-      "date": "2026-11-29T03:30Z",
-      "eventId": "401920536",
-      "sport": "basketball/mens-college-basketball",
-      "teamIds": [
-        "156",
-        "97"
-      ],
-      "videoId": "o0ynWd6eWag"
-    },
     "basketball/mens-college-basketball:401920683": {
       "channelId": "UCAcXdiimhsuivSn2PxtsRFw",
       "date": "2026-12-01T23:30Z",
@@ -1197,7 +1241,7 @@
         "164",
         "2550"
       ],
-      "videoId": "1K_aohI8Dek"
+      "videoId": "vzE47TxL9NQ"
     },
     "basketball/mens-college-basketball:401920897": {
       "channelId": "UCAcXdiimhsuivSn2PxtsRFw",
@@ -1231,6 +1275,17 @@
         "87"
       ],
       "videoId": "u93Sai4gqdU"
+    },
+    "basketball/mens-college-basketball:401921690": {
+      "channelId": "UCiWLfSweyRNmLpgEHekhoAg",
+      "date": "2026-12-13T00:00Z",
+      "eventId": "401921690",
+      "sport": "basketball/mens-college-basketball",
+      "teamIds": [
+        "142",
+        "158"
+      ],
+      "videoId": "fgCOJfUMfu8"
     },
     "basketball/mens-college-basketball:401921724": {
       "channelId": "UC0hy7TcR1gGD8nQBqrF2FaA",
@@ -1483,7 +1538,7 @@
         "213",
         "356"
       ],
-      "videoId": "autEh8yl4HM"
+      "videoId": "PSRtJ2tym5k"
     },
     "basketball/mens-college-basketball:401921889": {
       "channelId": "UC93aXowsPvStnLBpOLy1Lqg",
@@ -1494,7 +1549,7 @@
         "130",
         "77"
       ],
-      "videoId": "6zwi-94hjIY"
+      "videoId": "HnSlScdTbTE"
     },
     "basketball/mens-college-basketball:401922232": {
       "channelId": "UCLnfOCTbfqMy_3ah8OmTHEQ",
@@ -1759,6 +1814,17 @@
         "277"
       ],
       "videoId": "51DTyvrGs2E"
+    },
+    "basketball/womens-college-basketball:401907171": {
+      "channelId": "UCAcXdiimhsuivSn2PxtsRFw",
+      "date": "2026-12-12T23:05Z",
+      "eventId": "401907171",
+      "sport": "basketball/womens-college-basketball",
+      "teamIds": [
+        "222",
+        "277"
+      ],
+      "videoId": "K2_CmnCwEho"
     },
     "basketball/womens-college-basketball:401911742": {
       "channelId": "UCAcXdiimhsuivSn2PxtsRFw",
@@ -2057,17 +2123,6 @@
       ],
       "videoId": "hTUx_M-rWEI"
     },
-    "basketball/womens-college-basketball:401921214": {
-      "channelId": "UCAcXdiimhsuivSn2PxtsRFw",
-      "date": "2026-11-29T01:00Z",
-      "eventId": "401921214",
-      "sport": "basketball/womens-college-basketball",
-      "teamIds": [
-        "239",
-        "2550"
-      ],
-      "videoId": "IHIkL5smiIo"
-    },
     "basketball/womens-college-basketball:401921392": {
       "channelId": "UC0hy7TcR1gGD8nQBqrF2FaA",
       "date": "2026-12-04T00:00Z",
@@ -2167,6 +2222,17 @@
       ],
       "videoId": "-LsqpqDCyek"
     },
+    "basketball/womens-college-basketball:401926997": {
+      "channelId": "UCpPY0eWJiNWxth5b2vz5Rwg",
+      "date": "2026-12-12T22:00Z",
+      "eventId": "401926997",
+      "sport": "basketball/womens-college-basketball",
+      "teamIds": [
+        "2458",
+        "264"
+      ],
+      "videoId": "eeqbdnynv1s"
+    },
     "basketball/womens-college-basketball:401927064": {
       "channelId": "UCpPY0eWJiNWxth5b2vz5Rwg",
       "date": "2026-12-11T01:00Z",
@@ -2222,50 +2288,6 @@
       ],
       "videoId": "ayrnLeYkflE"
     },
-    "football/college-football:401856757": {
-      "channelId": "UCzRWWsFjqHk1an4OnVPsl9g",
-      "date": "2026-11-29T00:30Z",
-      "eventId": "401856757",
-      "sport": "football/college-football",
-      "teamIds": [
-        "2",
-        "333"
-      ],
-      "videoId": "ISIuQbfqmO8"
-    },
-    "football/college-football:401856873": {
-      "channelId": "UCpwix-O6ceqMgdxhqIynzFA",
-      "date": "2026-11-29T02:00Z",
-      "eventId": "401856873",
-      "sport": "football/college-football",
-      "teamIds": [
-        "12",
-        "9"
-      ],
-      "videoId": "H8y5-GUls7s"
-    },
-    "football/college-football:401856874": {
-      "channelId": "UCzRWWsFjqHk1an4OnVPsl9g",
-      "date": "2026-11-29T02:30Z",
-      "eventId": "401856874",
-      "sport": "football/college-football",
-      "teamIds": [
-        "239",
-        "248"
-      ],
-      "videoId": "OJ5d23tijPs"
-    },
-    "football/college-football:401858315": {
-      "channelId": "UCzRWWsFjqHk1an4OnVPsl9g",
-      "date": "2026-11-29T00:30Z",
-      "eventId": "401858315",
-      "sport": "football/college-football",
-      "teamIds": [
-        "221",
-        "25"
-      ],
-      "videoId": "xmM7-t5G1Q0"
-    },
     "football/college-football:401858318": {
       "channelId": "UCzRWWsFjqHk1an4OnVPsl9g",
       "date": "2026-12-05T17:00Z",
@@ -2276,17 +2298,6 @@
         "2390"
       ],
       "videoId": "wBdOeSQV9Mg"
-    },
-    "football/college-football:401858541": {
-      "channelId": "UCqZQlzSHbVJrwrn5XvzrzcA",
-      "date": "2026-11-29T00:30Z",
-      "eventId": "401858541",
-      "sport": "football/college-football",
-      "teamIds": [
-        "2483",
-        "264"
-      ],
-      "videoId": "NSe0H1qoLpU"
     },
     "football/college-football:401862844": {
       "channelId": "UCja8sZ2T4ylIqjggA1Zuukg",
@@ -2653,5 +2664,5 @@
     }
   },
   "schema": 1,
-  "updated": "2026-12-13T00:13:08.727401+00:00"
+  "updated": "2026-12-13T09:38:49.556774+00:00"
 }
