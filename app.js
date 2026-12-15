@@ -305,7 +305,7 @@ function relevant(e,now=Date.now()){
  if(isLive(e))return true;
  // Keep recent disruptions visible without promoting old season-long postponements.
  if(isUnresolved(e))return Number.isFinite(delta)&&delta>=-3*86400000&&delta<=7*86400000;
- if(isResult(e))return delta>=-3*86400000&&delta<=0;
+ if(isResult(e))return delta>=-2*86400000&&delta<=0;
  return isUpcoming(e,now)&&delta<=7*86400000;
 }
 function feedNotice(d){return d?.partial||d?.stale?'<p class="details" role="status">Some scores may be out of date. Retrying automatically.</p>':''}
@@ -450,7 +450,7 @@ function orderedLeagues(){
  const paths=rotation.slice(first).concat(rotation.slice(0,first));
  return leagues.map((league,index)=>({league,index})).filter(({league})=>!league.playoff||cfpActive()).sort((a,b)=>{
   const rank=path=>paths.includes(path)?paths.indexOf(path):paths.length;
-  return (a.league.playoff?-1:rank(a.league.path))-(b.league.playoff?-1:rank(b.league.path))||a.index-b.index;
+  return rank(a.league.path)-rank(b.league.path)||Number(!!b.league.playoff)-Number(!!a.league.playoff)||a.index-b.index;
  });
 }
 function leagueFilters(){
