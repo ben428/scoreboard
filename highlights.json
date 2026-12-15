@@ -1375,6 +1375,17 @@
       ],
       "videoId": "nv4mE5MAz_M"
     },
+    "basketball/mens-college-basketball:401921737": {
+      "channelId": "UCLnfOCTbfqMy_3ah8OmTHEQ",
+      "date": "2026-12-15T03:00Z",
+      "eventId": "401921737",
+      "sport": "basketball/mens-college-basketball",
+      "teamIds": [
+        "204",
+        "9"
+      ],
+      "videoId": "UYjg9pQ1Cv0"
+    },
     "basketball/mens-college-basketball:401921743": {
       "channelId": "UCLnfOCTbfqMy_3ah8OmTHEQ",
       "date": "2026-12-10T03:00Z",
@@ -2785,5 +2796,5 @@
     }
   },
   "schema": 1,
-  "updated": "2026-12-15T05:17:23.292081+00:00"
+  "updated": "2026-12-15T16:00:04.983470+00:00"
 }
