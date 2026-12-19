@@ -407,6 +407,17 @@
       ],
       "videoId": "Zn0HKaOi1wk"
     },
+    "basketball/mens-college-basketball:401909714": {
+      "channelId": "UC0hy7TcR1gGD8nQBqrF2FaA",
+      "date": "2026-12-19T00:00Z",
+      "eventId": "401909714",
+      "sport": "basketball/mens-college-basketball",
+      "teamIds": [
+        "221",
+        "2247"
+      ],
+      "videoId": "2Oiq4en7TYE"
+    },
     "basketball/mens-college-basketball:401909721": {
       "channelId": "UC0hy7TcR1gGD8nQBqrF2FaA",
       "date": "2026-12-09T00:00Z",
@@ -583,6 +594,17 @@
       ],
       "videoId": "eTY5ctWxcbo"
     },
+    "basketball/mens-college-basketball:401909780": {
+      "channelId": "UCLnfOCTbfqMy_3ah8OmTHEQ",
+      "date": "2026-12-19T02:30Z",
+      "eventId": "401909780",
+      "sport": "basketball/mens-college-basketball",
+      "teamIds": [
+        "2623",
+        "66"
+      ],
+      "videoId": "vVRbOqJxgZU"
+    },
     "basketball/mens-college-basketball:401909791": {
       "channelId": "UCiWLfSweyRNmLpgEHekhoAg",
       "date": "2026-12-06T22:00Z",
@@ -627,6 +649,39 @@
       ],
       "videoId": "VeRaUxbeBy8"
     },
+    "basketball/mens-college-basketball:401909804": {
+      "channelId": "UCLnfOCTbfqMy_3ah8OmTHEQ",
+      "date": "2026-12-19T01:00Z",
+      "eventId": "401909804",
+      "sport": "basketball/mens-college-basketball",
+      "teamIds": [
+        "2031",
+        "2306"
+      ],
+      "videoId": "jv_nmXVJFuo"
+    },
+    "basketball/mens-college-basketball:401911353": {
+      "channelId": "UCiWLfSweyRNmLpgEHekhoAg",
+      "date": "2026-12-18T23:00Z",
+      "eventId": "401911353",
+      "sport": "basketball/mens-college-basketball",
+      "teamIds": [
+        "2253",
+        "57"
+      ],
+      "videoId": "QcMp23qOLrc"
+    },
+    "basketball/mens-college-basketball:401911477": {
+      "channelId": "UC0hy7TcR1gGD8nQBqrF2FaA",
+      "date": "2026-12-19T03:00Z",
+      "eventId": "401911477",
+      "sport": "basketball/mens-college-basketball",
+      "teamIds": [
+        "23",
+        "24"
+      ],
+      "videoId": "0nDh873AeKE"
+    },
     "basketball/mens-college-basketball:401912217": {
       "channelId": "UCLnfOCTbfqMy_3ah8OmTHEQ",
       "date": "2026-12-06T18:00Z",
@@ -669,7 +724,7 @@
         "142",
         "84"
       ],
-      "videoId": "otZLrPLqbh8"
+      "videoId": "d9w4Bg5aViw"
     },
     "basketball/mens-college-basketball:401916300": {
       "channelId": "UC93aXowsPvStnLBpOLy1Lqg",
@@ -1694,6 +1749,17 @@
       ],
       "videoId": "PbHMsSubYO8"
     },
+    "basketball/womens-college-basketball:401912962": {
+      "channelId": "UCLnfOCTbfqMy_3ah8OmTHEQ",
+      "date": "2026-12-18T23:00Z",
+      "eventId": "401912962",
+      "sport": "basketball/womens-college-basketball",
+      "teamIds": [
+        "239",
+        "2633"
+      ],
+      "videoId": "GWx54LMIJj8"
+    },
     "basketball/womens-college-basketball:401912974": {
       "channelId": "UCLnfOCTbfqMy_3ah8OmTHEQ",
       "date": "2026-12-13T18:00Z",
@@ -2123,6 +2189,17 @@
       ],
       "videoId": "0uQUIGD6mzI"
     },
+    "basketball/womens-college-basketball:401927065": {
+      "channelId": "UCpPY0eWJiNWxth5b2vz5Rwg",
+      "date": "2026-12-19T00:00Z",
+      "eventId": "401927065",
+      "sport": "basketball/womens-college-basketball",
+      "teamIds": [
+        "2710",
+        "356"
+      ],
+      "videoId": "Giq-SN7fgeE"
+    },
     "basketball/womens-college-basketball:401927072": {
       "channelId": "UCpPY0eWJiNWxth5b2vz5Rwg",
       "date": "2026-12-05T19:00Z",
@@ -2232,6 +2309,17 @@
         "61"
       ],
       "videoId": "MHunJFxESRk"
+    },
+    "football/college-football:401874295": {
+      "channelId": "UCzRWWsFjqHk1an4OnVPsl9g",
+      "date": "2026-12-19T01:00Z",
+      "eventId": "401874295",
+      "sport": "football/college-football",
+      "teamIds": [
+        "252",
+        "84"
+      ],
+      "videoId": "L8Ce4FYElf8"
     },
     "football/college-football:401874404": {
       "channelId": "UCzRWWsFjqHk1an4OnVPsl9g",
@@ -2565,5 +2653,5 @@
     }
   },
   "schema": 1,
-  "updated": "2026-12-19T01:14:52.083449+00:00"
+  "updated": "2026-12-19T14:16:48.180293+00:00"
 }
