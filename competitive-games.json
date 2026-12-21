@@ -234,6 +234,15 @@
         "45"
       ]
     },
+    "basketball/mens-college-basketball:401911236": {
+      "date": "2026-12-21T01:30Z",
+      "eventId": "401911236",
+      "sport": "basketball/mens-college-basketball",
+      "teamIds": [
+        "2350",
+        "2440"
+      ]
+    },
     "basketball/mens-college-basketball:401911246": {
       "date": "2026-12-19T00:00Z",
       "eventId": "401911246",
@@ -1647,6 +1656,15 @@
         "2649"
       ]
     },
+    "basketball/mens-college-basketball:401929008": {
+      "date": "2026-12-21T03:00Z",
+      "eventId": "401929008",
+      "sport": "basketball/mens-college-basketball",
+      "teamIds": [
+        "300",
+        "62"
+      ]
+    },
     "basketball/mens-college-basketball:401929388": {
       "date": "2026-12-19T00:00Z",
       "eventId": "401929388",
@@ -1654,6 +1672,15 @@
       "teamIds": [
         "2198",
         "2571"
+      ]
+    },
+    "basketball/mens-college-basketball:401929397": {
+      "date": "2026-12-21T00:00Z",
+      "eventId": "401929397",
+      "sport": "basketball/mens-college-basketball",
+      "teamIds": [
+        "2309",
+        "2437"
       ]
     },
     "basketball/mens-college-basketball:401929401": {
@@ -1762,6 +1789,15 @@
       "teamIds": [
         "251",
         "26"
+      ]
+    },
+    "basketball/womens-college-basketball:401915940": {
+      "date": "2026-12-21T03:00Z",
+      "eventId": "401915940",
+      "sport": "basketball/womens-college-basketball",
+      "teamIds": [
+        "150",
+        "30"
       ]
     },
     "basketball/womens-college-basketball:401916075": {
@@ -1879,15 +1915,6 @@
       "teamIds": [
         "202",
         "338"
-      ]
-    },
-    "football/nfl:401873107": {
-      "date": "2026-12-07T01:20Z",
-      "eventId": "401873107",
-      "sport": "football/nfl",
-      "teamIds": [
-        "23",
-        "34"
       ]
     },
     "football/nfl:401873109": {
@@ -2015,8 +2042,17 @@
         "13",
         "7"
       ]
+    },
+    "football/nfl:401873138": {
+      "date": "2026-12-21T01:20Z",
+      "eventId": "401873138",
+      "sport": "football/nfl",
+      "teamIds": [
+        "16",
+        "8"
+      ]
     }
   },
   "schema": 1,
-  "updated": "2026-12-21T01:15:07.481316+00:00"
+  "updated": "2026-12-21T17:59:11.900679+00:00"
 }
