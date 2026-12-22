@@ -114,6 +114,11 @@ def priority(channel, game):
         return 0 if channel['role'] == 'league' else None
     if channel['role'] == 'broadcaster':
         broadcasts = ' ' + broadcast_names(game['event']) + ' '
+        # ESPN College Football also publishes the TNT playoff broadcasts.
+        if (sport == 'football/college-football' and channel['id'] == 'UCzRWWsFjqHk1an4OnVPsl9g'
+                and ' tnt ' in broadcasts and any('college football playoff' in normalize(note.get('headline', ''))
+                    for note in game['event']['competitions'][0].get('notes', []))):
+            return 0
         return 0 if any(' ' + normalize(n) + ' ' in broadcasts for n in channel.get('networks', [])) else None
     return 1 if channel['role'] in ('conference', 'league') else None
 

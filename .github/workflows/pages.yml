@@ -3,6 +3,8 @@ on:
   push:
     branches: [main]
   schedule:
+    - cron: '47 0 * * *'
+      timezone: America/New_York
     - cron: '17 3 * * *'
       timezone: America/New_York
     - cron: '17 22 * * *'

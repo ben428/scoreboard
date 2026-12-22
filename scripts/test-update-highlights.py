@@ -99,6 +99,21 @@ class HighlightsTests(unittest.TestCase):
         self.video['status']['privacyStatus'] = 'public'
         self.video['snippet']['channelId'] = 'UCteam'
         self.assertFalse(self.matches())
+    def test_tnt_playoff_espn_coverage(self):
+        channels = json.loads((u.ROOT / 'scripts/highlight-channels.json').read_text())['channels']
+        self.channel = next(c for c in channels if c['name'] == 'ESPN College Football')
+        self.game['sport'] = 'football/college-football'
+        comp = self.game['event']['competitions'][0]
+        comp['broadcasts'] = [{'names': ['TNT']}]
+        comp['notes'] = [{'headline': 'College Football Playoff First Round Game'}]
+        for away, home in [('Boise State Broncos', 'Texas Longhorns'), ('Texas Tech Red Raiders', 'Miami Hurricanes')]:
+            comp['competitors'] = [{'team': {'displayName': n}} for n in (away, home)]
+            self.video['snippet'].update(channelId=self.channel['id'], description='College Football Playoff',
+                title=f'CFP First Round {away} vs. {home} | Full Game Highlights | ESPN CFB')
+            self.assertTrue(self.matches())
+        comp['notes'] = []
+        self.assertFalse(self.matches())
+
     def test_broadcaster_priority(self):
         conf = {**self.channel, 'id': 'UCconference', 'role': 'conference'}
         fallback = copy.deepcopy(self.video); fallback['id'] = 'zyxwvutsrqp'; fallback['snippet']['channelId'] = conf['id']

@@ -18,7 +18,7 @@ Run scheduling checks with `node work/scoreboard/tests/scheduling.js` when Node.
 
 ## Scheduled NFL ratings
 
-The Pages workflow runs daily at 3:17 a.m. Eastern (automatically adjusting for daylight saving time) and 22:17 UTC (5:17 p.m. Eastern standard time / 6:17 p.m. daylight time), on pushes to main, and through Actions → Update ratings and deploy scoreboard → Run workflow. It validates pregame ratings, saves only changed data, and deploys the static site. Failed downloads or invalid/older/incomplete data retain the last good snapshot. The page displays the provider update date and keeps its bundled fallback.
+The Pages workflow is scheduled daily at 12:47 a.m. and 3:17 a.m. Eastern (automatically adjusting for daylight saving time) and 22:17 UTC (5:17 p.m. Eastern standard time / 6:17 p.m. daylight time), on pushes to main, and through Actions → Update ratings and deploy scoreboard → Run workflow. It validates pregame ratings, saves only changed data, and deploys the static site. Failed downloads or invalid/older/incomplete data retain the last good snapshot. The page displays the provider update date and keeps its bundled fallback.
 
 `nfl-elo.json` is managed in the remote repository; `publish.sh` preserves that remote copy. The updater and workflow are also published. No personal access token is required. Schedules may be delayed, and GitHub can disable scheduled workflows after 60 days without repository activity.
 
@@ -28,8 +28,10 @@ Open `https://ben428.github.io/scoreboard/?spoilers=off` to hide scores, progres
 
 ## Overnight highlights
 
+TNT college football games marked College Football Playoff by ESPN also qualify for ESPN College Football highlights. The standard matchup and publication checks still apply.
+
 The overnight and afternoon workflow runs also check recent completed games for
-highlights (the previous seven days for football, four calendar days for basketball, and three for baseball). The overnight run is scheduled for 3:17 a.m. Eastern year-round. It reads the repository Actions secret
+highlights (the previous seven days for football, four calendar days for basketball, and three for baseball). Two overnight checks at 12:47 and 3:17 a.m. Eastern give late games a second chance if publication or scheduling is delayed. Each run reads the repository Actions secret
 `YOUTUBE_API_KEY`; no key is published or sent to the browser.
 
 `scripts/highlight-channels.json` lists approved channel IDs. Pro games use only
