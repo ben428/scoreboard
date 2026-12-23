@@ -405,6 +405,15 @@
         "231"
       ]
     },
+    "basketball/mens-college-basketball:401911831": {
+      "date": "2026-12-23T00:30Z",
+      "eventId": "401911831",
+      "sport": "basketball/mens-college-basketball",
+      "teamIds": [
+        "2382",
+        "2635"
+      ]
+    },
     "basketball/mens-college-basketball:401911832": {
       "date": "2026-12-23T00:00Z",
       "eventId": "401911832",
@@ -520,15 +529,6 @@
       "teamIds": [
         "213",
         "2603"
-      ]
-    },
-    "basketball/mens-college-basketball:401917563": {
-      "date": "2026-12-09T02:30Z",
-      "eventId": "401917563",
-      "sport": "basketball/mens-college-basketball",
-      "teamIds": [
-        "30",
-        "301"
       ]
     },
     "basketball/mens-college-basketball:401917564": {
@@ -855,6 +855,15 @@
         "149"
       ]
     },
+    "basketball/mens-college-basketball:401920127": {
+      "date": "2026-12-23T03:00Z",
+      "eventId": "401920127",
+      "sport": "basketball/mens-college-basketball",
+      "teamIds": [
+        "13",
+        "2439"
+      ]
+    },
     "basketball/mens-college-basketball:401920207": {
       "date": "2026-12-19T20:00Z",
       "eventId": "401920207",
@@ -870,6 +879,15 @@
       "sport": "basketball/mens-college-basketball",
       "teamIds": [
         "2643",
+        "59"
+      ]
+    },
+    "basketball/mens-college-basketball:401920314": {
+      "date": "2026-12-23T00:00Z",
+      "eventId": "401920314",
+      "sport": "basketball/mens-college-basketball",
+      "teamIds": [
+        "2344",
         "59"
       ]
     },
@@ -918,6 +936,15 @@
         "222"
       ]
     },
+    "basketball/mens-college-basketball:401920574": {
+      "date": "2026-12-23T01:30Z",
+      "eventId": "401920574",
+      "sport": "basketball/mens-college-basketball",
+      "teamIds": [
+        "156",
+        "2752"
+      ]
+    },
     "basketball/mens-college-basketball:401920712": {
       "date": "2026-12-13T21:00Z",
       "eventId": "401920712",
@@ -934,6 +961,15 @@
       "teamIds": [
         "2546",
         "288"
+      ]
+    },
+    "basketball/mens-college-basketball:401920725": {
+      "date": "2026-12-23T03:00Z",
+      "eventId": "401920725",
+      "sport": "basketball/mens-college-basketball",
+      "teamIds": [
+        "265",
+        "331"
       ]
     },
     "basketball/mens-college-basketball:401920764": {
@@ -1170,6 +1206,15 @@
         "2344"
       ]
     },
+    "basketball/mens-college-basketball:401921147": {
+      "date": "2026-12-23T00:00Z",
+      "eventId": "401921147",
+      "sport": "basketball/mens-college-basketball",
+      "teamIds": [
+        "2210",
+        "2515"
+      ]
+    },
     "basketball/mens-college-basketball:401921178": {
       "date": "2026-12-13T01:00Z",
       "eventId": "401921178",
@@ -1257,6 +1302,15 @@
       "sport": "basketball/mens-college-basketball",
       "teamIds": [
         "2534",
+        "254"
+      ]
+    },
+    "basketball/mens-college-basketball:401921762": {
+      "date": "2026-12-23T02:00Z",
+      "eventId": "401921762",
+      "sport": "basketball/mens-college-basketball",
+      "teamIds": [
+        "253",
         "254"
       ]
     },
@@ -1366,6 +1420,15 @@
       "teamIds": [
         "2460",
         "71"
+      ]
+    },
+    "basketball/mens-college-basketball:401922520": {
+      "date": "2026-12-23T02:00Z",
+      "eventId": "401922520",
+      "sport": "basketball/mens-college-basketball",
+      "teamIds": [
+        "2674",
+        "339"
       ]
     },
     "basketball/mens-college-basketball:401923313": {
@@ -1735,6 +1798,15 @@
       "teamIds": [
         "270",
         "82"
+      ]
+    },
+    "basketball/mens-college-basketball:401928355": {
+      "date": "2026-12-23T00:00Z",
+      "eventId": "401928355",
+      "sport": "basketball/mens-college-basketball",
+      "teamIds": [
+        "2540",
+        "278"
       ]
     },
     "basketball/mens-college-basketball:401928392": {
@@ -2243,5 +2315,5 @@
     }
   },
   "schema": 1,
-  "updated": "2026-12-23T02:17:00.049771+00:00"
+  "updated": "2026-12-23T10:24:05.338816+00:00"
 }
