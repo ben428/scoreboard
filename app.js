@@ -387,8 +387,9 @@ function cfpMarkup(){
  const names=['First Round','Quarterfinals','Semifinals','Championship'];
  const rounds=names.map((name,index)=>({name,index,events:events.filter(e=>cfpRound(e)===index).sort(chronological)}));
  if(!noSpoilers){
-  const active=rounds.find(round=>round.events.some(e=>!isFinal(e)));
-  if(active)rounds.sort((a,b)=>Number(b.index===active.index)-Number(a.index===active.index)||a.index-b.index);
+  // Keep the remaining bracket together, followed by the latest results.
+  const order=round=>round.events.every(isFinal)?names.length*2-round.index:round.index;
+  rounds.sort((a,b)=>order(a)-order(b));
  }
 
  const body=rounds.filter(round=>round.events.length).map(round=>`<div class="cfp-round"><h3>${round.name}</h3><div class="leaguegames">${round.events.map(e=>cfpCard(e,events)).join('')}</div></div>`).join('');
