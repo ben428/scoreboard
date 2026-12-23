@@ -380,8 +380,9 @@ function cfpCard(e,events){
  const headline=(comp(e)?.notes||[]).map(note=>note.headline||'').join(' ').replace(/^College Football Playoff (Quarterfinal|Semifinal) at the /,'').replace(/^College Football Playoff /,'');
  return `<article class="minigame"><div class="minimeta"><div class="ministatus">${gameHeading(e,cfpPath,'● ')}</div></div>${rows}<div class="details">${esc(headline)}${comp(e)?.venue?.fullName?' · '+esc(comp(e).venue.fullName):''}</div>${gameFooter(e,cfpPath,events)}</article>`;
 }
+function visibleCFPEvents(){return cfpEvents().filter(e=>!noSpoilers||((isFinal(e)||isLive(e))&&eventTime(e)<=Date.now()))}
 function cfpMarkup(){
- const events=cfpEvents().filter(e=>!noSpoilers||((isFinal(e)||isLive(e))&&eventTime(e)<=Date.now()));
+ const events=visibleCFPEvents();
  if(!cfpActive()||!events.length)return '';
  const names=['First Round','Quarterfinals','Semifinals','Championship'];
  const rounds=names.map((name,index)=>({name,index,events:events.filter(e=>cfpRound(e)===index).sort(chronological)}));
@@ -424,18 +425,39 @@ async function loadCFP(afterFavorites=Promise.resolve()){
 }
 
 const leagues=[
- {name:'MLB',path:'baseball/mlb',standings:'https://www.mlb.com/standings'},
- {name:'NCAAF Top 25',path:'football/college-football',ranked:true,standings:'https://www.espn.com/college-football/standings'},
- {name:'NFL',path:'football/nfl',standings:'https://www.espn.com/nfl/standings'},
- {name:'NCAAM Top 25',path:'basketball/mens-college-basketball',ranked:true,rankedGroup:'50',windowDays:4,standings:'https://www.espn.com/mens-college-basketball/standings'},
- {name:'CFP',path:cfpPath,playoff:true}
+ {name:'MLB',priority:6,path:'baseball/mlb',standings:'https://www.mlb.com/standings'},
+ {name:'NCAAF Top 25',priority:4,path:'football/college-football',ranked:true,standings:'https://www.espn.com/college-football/standings'},
+ {name:'NFL',priority:2,path:'football/nfl',standings:'https://www.espn.com/nfl/standings'},
+ {name:'NCAAM Top 25',priority:5,path:'basketball/mens-college-basketball',ranked:true,rankedGroup:'50',windowDays:4,standings:'https://www.espn.com/mens-college-basketball/standings'},
+ {name:'CFP',priority:1,path:cfpPath,playoff:true},
+ {name:'Bowl Games',priority:3,path:cfpPath,bowls:true,standings:'https://www.espn.com/college-football/schedule/_/year/2026/seasontype/3'}
 ];
 let leagueData=[],selectedLeague=-1;
+function bowlName(e){
+ const note=(comp(e)?.notes||[]).find(n=>/\bbowl\b|Frisco Football Classic/i.test(n.headline||''));
+ return note?.headline||'';
+}
 function leagueEvents(i){
  const l=leagues[i];
- return (leagueData[i]?.events||[]).filter(e=>l.path!==cfpPath||!isCFP(e)).filter(e=>!noSpoilers||((isFinal(e)||isLive(e))&&eventTime(e)<=Date.now())).filter(e=>!l.ranked||(comp(e)?.competitors||[]).some(c=>c.curatedRank?.current>=1&&c.curatedRank.current<=25));
+ return (leagueData[i]?.events||[]).filter(e=>l.bowls?!!bowlName(e):l.path!==cfpPath||!isCFP(e)).filter(e=>!noSpoilers||((isFinal(e)||isLive(e))&&eventTime(e)<=Date.now())).filter(e=>!l.ranked||(comp(e)?.competitors||[]).some(c=>c.curatedRank?.current>=1&&c.curatedRank.current<=25));
+}
+// Last Saturday of August through the second Sunday of February, Eastern.
+function footballSeason(){
+ const parts=dateFormatter({timeZone:'America/New_York',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date());
+ const part=k=>Number(parts.find(p=>p.type===k).value);
+ const year=part('year'),month=part('month'),day=part('day');
+ if(month===8)return day>=31-(new Date(Date.UTC(year,7,31)).getUTCDay()+1)%7;
+ if(month===2)return day<=14-new Date(Date.UTC(year,1,14)).getUTCDay();
+ return month>8||month===1;
+}
+function inLeagueRotation(l){
+ // Keep the daily basketball feed available for favorite cards.
+ if(l.path==='basketball/mens-college-basketball')return !footballSeason();
+ if(l.playoff||l.bowls)return cfpActive();
+ return !(l.ranked&&l.path===cfpPath&&cfpActive());
 }
 function leagueHidden(i){
+ if(!inLeagueRotation(leagues[i]))return true;
  if(leagues[i]?.playoff)return !cfpMarkup();
  const d=leagueData[i];
  if(!d||d.loading||d.error||d.partial||d.stale||!Array.isArray(d.events))return false;
@@ -444,22 +466,24 @@ function leagueHidden(i){
  return days.length===2&&days.every(day=>Array.isArray(day?.events)&&day.events.length===0)&&Array.isArray(d.events)&&d.events.length===0;
 }
 function orderedLeagues(){
- const weekday=dateFormatter({timeZone:'America/New_York',weekday:'short'}).format(new Date());
- const rotation=['football/college-football','football/nfl','basketball/mens-college-basketball'];
- const first=weekday==='Fri'||weekday==='Sat'?0:weekday==='Sun'||weekday==='Mon'?1:2;
- const paths=rotation.slice(first).concat(rotation.slice(0,first));
- return leagues.map((league,index)=>({league,index})).filter(({league})=>!league.playoff||cfpActive()).sort((a,b)=>{
-  const rank=path=>paths.includes(path)?paths.indexOf(path):paths.length;
-  return rank(a.league.path)-rank(b.league.path)||Number(!!b.league.playoff)-Number(!!a.league.playoff)||a.index-b.index;
- });
+ const eastern=dateFormatter({timeZone:'America/New_York',year:'numeric',month:'numeric',day:'numeric'});
+ const today=eastern.format(new Date());
+ function playsToday(e){
+  const start=eventTime(e);
+  return Number.isFinite(start)&&eastern.format(start)===today&&!['Canceled','Postponed'].includes(condition(e));
+ }
+ return leagues.map((league,index)=>({league,index})).filter(({league})=>inLeagueRotation(league)).map(item=>{
+  const events=item.league.playoff?visibleCFPEvents():leagueEvents(item.index);
+  return {...item,today:events.some(playsToday)};
+ }).sort((a,b)=>Number(b.today)-Number(a.today)||a.league.priority-b.league.priority);
 }
-function leagueFilters(){
+function leagueFilters(order=orderedLeagues()){
  if(selectedLeague!==-1&&leagueHidden(selectedLeague))selectedLeague=-1;
- const labels=[{label:'All leagues',index:-1},...orderedLeagues().map(({league,index})=>({label:league.name,index})).filter(item=>!leagueHidden(item.index))];
+ const labels=[{label:'All leagues',index:-1},...order.map(({league,index})=>({label:league.name,index})).filter(item=>!leagueHidden(item.index))];
  setHTML('#league-filters',labels.map(({label,index})=>`<button type="button" class="${selectedLeague===index?'active':''}" data-league="${index}" aria-pressed="${selectedLeague===index}">${esc(label)}</button>`).join(''));
  document.querySelectorAll('#league-filters [data-league]').forEach(button=>button.onclick=()=>{
   selectedLeague=Number(button.dataset.league);
-  leagueFilters();renderLeagues();
+  renderLeagues();
  });
 }
 // ESPN scoreboard competitors provide overall records and a national curated rank.
@@ -513,13 +537,14 @@ function nflCoverageLink(feed){
  return `<p class="coverage-link"><a href="${esc(href)}" target="_blank" rel="noopener noreferrer">${label}</a></p>`;
 }
 function renderLeagues(){
- leagueFilters();
- setHTML('#league-scores',orderedLeagues().map(({league:l,index:i})=>{
+ const order=orderedLeagues();
+ leagueFilters(order);
+ setHTML('#league-scores',order.map(({league:l,index:i})=>{
   if(leagueHidden(i)||(selectedLeague!==-1&&selectedLeague!==i))return '';
   if(l.playoff)return cfpMarkup();
   const d=leagueData[i];
   const events=leagueEvents(i);
-  const cards=items=>items.map(e=>`<article class="minigame"><div class="minimeta"><div class="ministatus ${isLive(e)&&!noSpoilers?'live':''}">${gameHeading(e,l.path,'● ')}</div></div>${(comp(e)?.competitors||[]).slice().sort((a,b)=>(a.homeAway==='home')-(b.homeAway==='home')).map(c=>`<div class="minirow"><span>${competitorRank(c,l)}${eloLabel(e,c,l.path)}${teamLink(c.team?.shortDisplayName||c.team?.displayName,l.path,c.team?.id)}${competitorRecord(c)?` <small class="minirecord">(${esc(competitorRecord(c))})</small>`:''}</span>${noSpoilers?'':`<strong>${gameScore(e,c)}</strong>`}</div>`).join('')}${gameFooter(e,l.path,d.events)}</article>`).join('');
+  const cards=items=>items.map(e=>l.bowls&&isCFP(e)?cfpCard(e,events):`<article class="minigame"><div class="minimeta"><div class="ministatus ${isLive(e)&&!noSpoilers?'live':''}">${gameHeading(e,l.path,'● ')}</div></div>${(comp(e)?.competitors||[]).slice().sort((a,b)=>(a.homeAway==='home')-(b.homeAway==='home')).map(c=>`<div class="minirow"><span>${competitorRank(c,l)}${eloLabel(e,c,l.path)}${teamLink(c.team?.shortDisplayName||c.team?.displayName,l.path,c.team?.id)}${competitorRecord(c)?` <small class="minirecord">(${esc(competitorRecord(c))})</small>`:''}</span>${noSpoilers?'':`<strong>${gameScore(e,c)}</strong>`}</div>`).join('')}${l.bowls?`<div class="details">${esc(bowlName(e))}</div>`:''}${gameFooter(e,l.path,d.events)}</article>`).join('');
   let contents='';
   if(d?.error)contents='<p class="empty">Scores temporarily unavailable. Try Refresh.</p>';
   else if(!d)contents='<p class="empty">Loading scores…</p>';
@@ -531,17 +556,21 @@ function renderLeagues(){
    if(current.length)contents+=`<div class="leaguegames">${cards(current)}</div>`;
    if(completed.length)contents+=`<div class="league-completed"><h3 class="completed-heading">Completed games</h3><div class="leaguegames">${cards(completed)}</div></div>`;
   }
-  return `<section class="leagueboard"><div class="leagueheading"><h2><a href="${esc(l.standings)}" target="_blank" rel="noopener noreferrer" title="View ${esc(l.name)} standings on ${l.path==='baseball/mlb'?'MLB.com':'ESPN'}">${esc(l.name)}</a></h2></div>${l.path==='football/nfl'?nflCoverageLink(d):''}${contents}${feedNotice(d)}</section>`;
+  return `<section class="leagueboard"><div class="leagueheading"><h2><a href="${esc(l.standings)}" target="_blank" rel="noopener noreferrer" title="View ${esc(l.name)} ${l.bowls?'schedule':'standings'} on ${l.path==='baseball/mlb'?'MLB.com':'ESPN'}">${esc(l.name)}</a></h2></div>${l.path==='football/nfl'?nflCoverageLink(d):''}${contents}${feedNotice(d)}</section>`;
  }).join(''));
 }
 function mergeEvents(feeds){return [...new Map(feeds.flatMap(d=>d.events||[]).map(e=>[e.id,e])).values()]}
 function retainOnFailure(previous){return previous?.events?{...previous,error:false,partial:true,stale:true}:{error:true}}
 async function loadLeagues(afterFavorites=Promise.resolve()){
  await Promise.allSettled(leagues.map(async(l,i)=>{
-  if(l.playoff)return;
+  if(l.playoff||(l.bowls&&!cfpActive()))return;
   const previous=leagueData[i];
   try{
    let url=`https://site.api.espn.com/apis/site/v2/sports/${l.path}/scoreboard?limit=200`;
+   if(l.bowls){
+    await afterFavorites;
+    url+='&dates=2026&seasontype=3&week=1';
+   }
    if(l.ranked)url+='&groups='+encodeURIComponent(l.rankedGroup||'80');
    if(l.group)url+='&groups='+encodeURIComponent(l.group);
    if(l.windowDays){
