@@ -132,6 +132,9 @@ def update(path, now=None):
             entries[key] = {'sport': game['sport'], 'eventId': str(event['id']), 'date': event['date'],
                             'teamIds': sorted(str(c['team']['id']) for c in event['competitions'][0]['competitors'])}
         else: entries.pop(key, None)
+    if failures and os.getenv('GITHUB_OUTPUT'):
+        with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
+            print('partial=true', file=output)
     if failures: print(f'::warning::{failures} competitive-game feeds unavailable; prior tags retained.')
     if entries == old.get('games', {}): return
     temporary = path.with_suffix('.tmp')
@@ -141,7 +144,11 @@ def update(path, now=None):
 
 
 if __name__ == '__main__':
-    try: update(ROOT/'competitive-games.json')
+    try:
+        update(ROOT/'competitive-games.json')
+        if h.lookup['feed_errors'] and os.getenv('GITHUB_OUTPUT'):
+            with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
+                print('partial=true', file=output)
     except Exception:
         print('::error::Competitive-game update failed; existing map retained.')
         raise SystemExit(1)

@@ -1,14 +1,22 @@
 name: Update ratings and deploy scoreboard
+run-name: Scoreboard ${{ inputs.slot && inputs.slot != 'manual' && 'external' || github.event_name }} ${{ inputs.slot || github.event.schedule }}
 on:
   push:
     branches: [main]
   schedule:
-    - cron: '47 0 * * *'
+    - cron: '15 1 * * *'
       timezone: America/New_York
-    - cron: '17 3 * * *'
+    - cron: '15 4 * * *'
       timezone: America/New_York
-    - cron: '17 22 * * *'
+    - cron: '15 18 * * *'
+      timezone: America/New_York
   workflow_dispatch:
+    inputs:
+      slot:
+        description: Eastern trigger time (manual forces deployment)
+        type: choice
+        default: manual
+        options: [manual, '17:30', '21:00', '00:30', '03:30', '06:00']
 concurrency:
   group: scoreboard-pages
   cancel-in-progress: false
@@ -19,47 +27,80 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      actions: read
     outputs:
       deploy: ${{ steps.changes.outputs.deploy }}
     steps:
       - uses: actions/checkout@v6
         with:
           ref: main
+      - name: Trigger timing and backup check
+        id: timing
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SLOT: ${{ inputs.slot }}
+          CRON: ${{ github.event.schedule }}
+        run: python3 scripts/trial.py
       - name: Refresh validated ratings (retain last good file on failure)
         id: ratings
+        if: steps.timing.outputs.skip != 'true'
         continue-on-error: true
         run: python3 scripts/update-nfl-elo.py
       - name: Test highlights matching
+        if: steps.timing.outputs.skip != 'true'
         run: python3 scripts/test-update-highlights.py
       - name: Refresh official highlights
         id: highlights
+        if: steps.timing.outputs.skip != 'true'
         continue-on-error: true
         env:
+          SCOREBOARD_USAGE_FILE: .github/youtube-usage.json
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
-          HIGHLIGHTS_DEBUG_EVENT: basketball/womens-college-basketball:401911737
-          HIGHLIGHTS_DEBUG_VIDEOS: r6betOFiLFY,AtOmgDEaYv8
-        run: python3 scripts/update-highlights.py
+        run: |
+          echo "lookup_start_utc=$(date -u +%FT%TZ)"
+          python3 scripts/update-highlights.py
       - name: Test competitive-game evaluation
+        if: steps.timing.outputs.skip != 'true'
         run: python3 scripts/test-update-competitive-games.py
       - name: Refresh competitive-game tags
         id: competitive
+        if: steps.timing.outputs.skip != 'true'
         continue-on-error: true
         run: python3 scripts/update-competitive-games.py
       - name: Save changes
         id: changes
+        if: steps.timing.outputs.skip != 'true'
         env:
+          SLOT: ${{ inputs.slot }}
           EVENT_NAME: ${{ github.event_name }}
         run: |
-          if ! git diff --quiet -- nfl-elo.json highlights.json competitive-games.json; then
+          data_changed=false
+          git diff --quiet -- nfl-elo.json highlights.json competitive-games.json || data_changed=true
+          echo "data_changed=$data_changed"
+          if [ "$data_changed" = true ] || ! git diff --quiet -- .github/youtube-usage.json; then
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git add -- nfl-elo.json highlights.json competitive-games.json
-            git commit -m 'Update ratings and official highlights'
+            git add -- .github/youtube-usage.json nfl-elo.json highlights.json competitive-games.json
+            git commit -m 'Record scoreboard refresh and YouTube usage'
             git push origin HEAD:main
-            echo 'deploy=true' >> "$GITHUB_OUTPUT"
-          elif [ "$EVENT_NAME" != 'schedule' ]; then
-            echo 'deploy=true' >> "$GITHUB_OUTPUT"
           fi
+          if [ "$data_changed" = true ]; then
+            echo 'deploy=true' >> "$GITHUB_OUTPUT"
+          elif [ "$EVENT_NAME" = push ] || { [ "$EVENT_NAME" = workflow_dispatch ] && [ "${SLOT:-manual}" = manual ]; }; then
+            echo 'deploy=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'deploy=false' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Healthy external refresh
+        if: github.event_name == 'workflow_dispatch' && inputs.slot != 'manual' && steps.ratings.outcome == 'success' && steps.highlights.outputs.healthy == 'true' && steps.competitive.outcome == 'success' && steps.competitive.outputs.partial != 'true'
+        run: echo 'Refresh eligible to cover a native backup.'
+      - name: Report lookup and release decision
+        if: always()
+        env:
+          LOOKUP: ${{ steps.highlights.outcome }}
+          DEPLOY: ${{ steps.changes.outputs.deploy }}
+          SAVED: ${{ steps.changes.outcome }}
+        run: echo "lookup=$LOOKUP save=$SAVED deploy_requested=${DEPLOY:-false}"
       - name: Report retained snapshot
         if: steps.ratings.outcome == 'failure'
         run: echo '::warning::Ratings refresh failed. Keeping last verified snapshot.'
@@ -88,3 +129,8 @@ jobs:
     steps:
       - uses: actions/deploy-pages@v4
         id: deployment
+      - name: Report deployment
+        if: always()
+        env:
+          RESULT: ${{ steps.deployment.outcome }}
+        run: echo "deployment=$RESULT utc=$(date -u +%FT%TZ)"

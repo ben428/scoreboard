@@ -39,7 +39,46 @@ def read_json(url):
         return json.load(response)
 
 
+usage = {'channels': 0, 'playlistItems': 0, 'videos': 0}
+lookup = {'outcome': 'failed', 'feed_errors': 0, 'channel_errors': 0}
+
+
+PACIFIC = ZoneInfo('America/Los_Angeles')
+LIMIT = 8000
+
+
+class QuotaStop(RuntimeError):
+    pass
+
+
+def reserve_unit(path, now):
+    # Each of the three list endpoints costs one unit. Count attempts before I/O.
+    day = now.astimezone(PACIFIC).date()
+    try:
+        saved = json.loads(path.read_text())
+        previous = dt.date.fromisoformat(saved['day'])
+        units = saved['units']
+        if type(units) is not int or units < 0 or previous > day:
+            raise ValueError
+        if previous != day:
+            units = 0
+        lookup.update(pacific_day=day.isoformat(), daily_units=units)
+        if units >= LIMIT:
+            raise QuotaStop('quota_limit')
+        saved = {'day': day.isoformat(), 'units': units + 1}
+        temporary = path.with_suffix('.tmp')
+        temporary.write_text(json.dumps(saved) + '\n')
+        os.replace(temporary, path)
+        lookup['daily_units'] = units + 1
+    except (KeyError, TypeError, ValueError, OSError):
+        raise QuotaStop('counter_unavailable') from None
+
+
 def youtube(resource, key, **params):
+    ledger = os.getenv('SCOREBOARD_USAGE_FILE')
+    if ledger:
+        reserve_unit(Path(ledger), dt.datetime.now(UTC))
+    usage[resource] += 1
     # Do not print exceptions containing the request URL: it contains the secret.
     try:
         return read_json('https://www.googleapis.com/youtube/v3/' + resource + '?' + urlencode({**params, 'key': key}))
@@ -93,6 +132,7 @@ def collect_games(now):
             try:
                 add(read_json(f'https://site.api.espn.com/apis/site/v2/sports/{sport}/teams/{team}/schedule?seasontype={season_type}'), sport)
             except Exception: failures += 1
+    lookup["feed_errors"] = failures
     if failures: print(f'::warning::{failures} ESPN feeds unavailable; cached highlights retained.')
     return games
 
@@ -310,6 +350,8 @@ def diagnose_lookup(games, videos, channels, key):
     print('Highlights diagnostic: ' + json.dumps({'event': target, 'collected': game is not None}))
     try:
         probes = {v['id']: v for v in youtube('videos', key, part='snippet,contentDetails,status', id=','.join(ids)).get('items', [])}
+    except QuotaStop:
+        raise
     except Exception:
         print('Highlights diagnostic: direct metadata probe failed')
         return
@@ -342,6 +384,7 @@ def update(path, key, now=None):
     channels = {c['id']: c for c in config['channels']}
     games = collect_games(now)
     if not games:
+        lookup['outcome'] = 'no_games'
         print('No recent completed games to check; existing map retained.')
         return
     videos = {}
@@ -352,10 +395,13 @@ def update(path, key, now=None):
         since = min(instant(g['event']['date']) for g in eligible)
         try:
             for video in channel_videos(channel, key, now, since): videos[video['id']] = video
+        except QuotaStop:
+            raise
         except Exception as error:
             failed.add(channel['id'])
             detail = str(error) if isinstance(error, RuntimeError) and re.fullmatch(r'YouTube API HTTP [0-9]{3} \([A-Za-z0-9_.,-]+\)', str(error)) else 'request failed'
             print('::warning::Highlights unavailable for approved channel ' + channel['name'] + ': ' + detail + '. Cached links retained.')
+    lookup['channel_errors'] = len(failed)
     diagnose_lookup(games, videos, channels, key)
     if not videos: raise RuntimeError('No channel data available; retaining existing map')
     old = json.loads(path.read_text()) if path.exists() else {'schema': 1, 'games': {}}
@@ -383,21 +429,37 @@ def update(path, key, now=None):
                          'videoId': selected['id'], 'channelId': selected['snippet']['channelId']}
     # Never send API titles, descriptions, thumbnails, or scores to the frontend.
     if entries == old.get('games', {}):
+        lookup['outcome'] = 'unchanged'
         print('Highlights unchanged')
         return
     output = {'schema': 1, 'updated': now.isoformat(), 'games': entries}
     temporary = path.with_suffix('.tmp')
     temporary.write_text(json.dumps(output, indent=2, sort_keys=True) + '\n')
     os.replace(temporary, path)
+    lookup['outcome'] = 'updated'
     print(f'Published {len(entries)} verified highlight links (no titles or scores).')
 
 
 if __name__ == '__main__':
     api_key = os.environ.get('YOUTUBE_API_KEY', '').strip()
+    def report():
+        healthy = lookup['outcome'] in ('unchanged', 'updated', 'no_games') and not (lookup['feed_errors'] or lookup['channel_errors'])
+        print('lookup_end_utc=', dt.datetime.now(UTC).isoformat(), 'lookup=', json.dumps(lookup),
+              'youtube_requests=', json.dumps(usage), 'estimated_units=', sum(usage.values()))
+        if os.getenv('GITHUB_OUTPUT'):
+            with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
+                print('healthy=' + str(healthy).lower(), file=output)
+
     if not api_key:
+        lookup['outcome'] = 'missing_key'
+        report()
         print('::warning::YOUTUBE_API_KEY is not configured; existing highlights retained.')
         sys.exit(0)
     try: update(ROOT/'highlights.json', api_key)
+    except QuotaStop as stop:
+        lookup['outcome'] = str(stop)
+        print('::warning::YouTube requests suspended. Existing links retained. Reason: ' + str(stop))
     except Exception:
         print('::error::Highlights update failed; existing map retained. Check API access and quota.')
         sys.exit(1)
+    finally: report()

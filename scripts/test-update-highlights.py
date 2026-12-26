@@ -185,6 +185,44 @@ class HighlightsTests(unittest.TestCase):
         self.assertFalse(self.matches())
         self.video['snippet']['title'] += ' Game 2'
         self.assertTrue(self.matches())
+    def test_limit_counts_failed_attempt_and_blocks_next_request(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory)/'usage.json'
+            day = dt.datetime.now(u.PACIFIC).date().isoformat()
+            path.write_text(json.dumps({'day': day, 'units':7999}))
+            with patch.dict(u.os.environ, SCOREBOARD_USAGE_FILE=str(path)), patch.object(u,'read_json',side_effect=ValueError) as read:
+                with self.assertRaises(RuntimeError): u.youtube('videos','secret')
+                with self.assertRaisesRegex(u.QuotaStop,'quota_limit'): u.youtube('channels','secret')
+                self.assertEqual(read.call_count,1)
+            self.assertEqual(json.loads(path.read_text()),{'day':day,'units':8000})
+
+    def test_quota_resets_at_pacific_midnight(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory)/'usage.json'
+            for month,hour in [(1,8),(7,7)]:
+                reset = dt.datetime(2027,month,12,hour,tzinfo=u.UTC)
+                path.write_text(json.dumps({'day':str(reset.date()-dt.timedelta(days=1)), 'units':8000}))
+                with self.assertRaises(u.QuotaStop): u.reserve_unit(path,reset-dt.timedelta(seconds=1))
+                u.reserve_unit(path,reset)
+                self.assertEqual(json.loads(path.read_text()),{'day':str(reset.date()),'units':1})
+
+    def test_unreadable_counter_prevents_api_calls(self):
+        with patch.dict(u.os.environ,SCOREBOARD_USAGE_FILE='missing/usage.json'), patch.object(u,'read_json') as read:
+            with self.assertRaisesRegex(u.QuotaStop,'counter_unavailable'): u.youtube('playlistItems','secret')
+            read.assert_not_called()
+
+    def test_incomplete_quota_scan_keeps_entire_map(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory)/'highlights.json'
+            path.write_text('{"games":{"old":{"videoId":"abcdefghijk"}}}')
+            original = path.read_bytes()
+            with patch.object(u,'collect_games',return_value={'one':self.game}), patch.object(u,'priority',return_value=0), patch.object(u,'channel_videos',side_effect=[[self.video],u.QuotaStop('quota_limit')]):
+                with self.assertRaises(u.QuotaStop): u.update(path,'SECRET')
+            self.assertEqual(path.read_bytes(),original)
+
     def test_key_not_leaked(self):
         with patch.object(u, 'read_json', side_effect=ValueError('https://api.invalid?key=secret')):
             with self.assertRaisesRegex(RuntimeError, '^YouTube API request failed$'): u.youtube('videos', 'secret', id='a')

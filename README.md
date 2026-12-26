@@ -18,7 +18,7 @@ Run scheduling checks with `node work/scoreboard/tests/scheduling.js` when Node.
 
 ## Scheduled NFL ratings
 
-The Pages workflow is scheduled daily at 12:47 a.m. and 3:17 a.m. Eastern (automatically adjusting for daylight saving time) and 22:17 UTC (5:17 p.m. Eastern standard time / 6:17 p.m. daylight time), on pushes to main, and through Actions → Update ratings and deploy scoreboard → Run workflow. It validates pregame ratings, saves only changed data, and deploys the static site. Failed downloads or invalid/older/incomplete data retain the last good snapshot. The page displays the provider update date and keeps its bundled fallback.
+The Pages workflow is scheduled daily at 1:15 a.m., 4:15 a.m. and 6:15 p.m. Eastern (America/New_York with daylight saving time), on pushes to main, and through Actions → Update ratings and deploy scoreboard → Run workflow. It validates pregame ratings, saves only changed data, and deploys the static site. Failed downloads or invalid/older/incomplete data retain the last good snapshot. The page displays the provider update date and keeps its bundled fallback.
 
 `nfl-elo.json` is managed in the remote repository; `publish.sh` preserves that remote copy. The updater and workflow are also published. No personal access token is required. Schedules may be delayed, and GitHub can disable scheduled workflows after 60 days without repository activity.
 
@@ -31,7 +31,7 @@ Open `https://ben428.github.io/scoreboard/?spoilers=off` to hide scores, progres
 TNT college football games marked College Football Playoff by ESPN also qualify for ESPN College Football highlights. The standard matchup and publication checks still apply.
 
 The overnight and afternoon workflow runs also check recent completed games for
-highlights (the previous seven days for football, four calendar days for basketball, and three for baseball). Two overnight checks at 12:47 and 3:17 a.m. Eastern give late games a second chance if publication or scheduling is delayed. Each run reads the repository Actions secret
+highlights (the previous seven days for football, four calendar days for basketball, and three for baseball). During the seven-day trial, cron-job.org also dispatches at 00:30, 03:30, 06:00, 17:30 and 21:00 Eastern. A successful complete external run covers native backups for 90 minutes. Scheduled runs deploy only on data changes. Use the manual slot to force deployment. Each run reads the repository Actions secret
 `YOUTUBE_API_KEY`; no key is published or sent to the browser.
 
 `scripts/highlight-channels.json` lists approved channel IDs. Pro games use only
@@ -71,3 +71,7 @@ No Spoilers Mode has an optional, initially unchecked **Show competitive-game ta
 `scripts/update-competitive-games.py` evaluates recent finals using ESPN play-by-play and uniquely matched MLB play-by-play. Enrichment failures retain prior tags; the browser can always evaluate usable final scores. The workflow publishes only event identities in `competitive-games.json`, never scores or qualification reasons. The browser verifies event ID, sport, date, and teams, and accepts enrichment for 14 days. `publish.sh` seeds this automation-managed map only when absent remotely. Run `python3 scripts/test-update-competitive-games.py` for evaluator tests.
 
 No Spoilers Mode displays available NCAA Top 25 ranks and matched NFL pregame Elo ranks beside team names, including favorite cards. Unknown and unranked teams have no rank number.
+
+## YouTube budget
+
+The serialized Pages workflow tracks one unit per attempted channels, playlistItems or videos list request in .github/youtube-usage.json. It stops before request 8,001 per America/Los_Angeles calendar day, preserving the prior highlights map and allowing other refreshes to continue. This assumes the default 10,000-unit daily allocation. Counter-only commits do not deploy. Missing or invalid counters suspend lookups. The counter excludes other clients, earlier calls before installation, local runs without SCOREBOARD_USAGE_FILE, and any run whose ledger cannot be committed, including cancellations. Check Google Cloud for actual usage. The next request after Pacific midnight starts a new count.
