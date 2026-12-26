@@ -66,17 +66,6 @@
       ],
       "videoId": "nWXVzT02Ldk"
     },
-    "basketball/mens-college-basketball:401906856": {
-      "channelId": "UC93aXowsPvStnLBpOLy1Lqg",
-      "date": "2026-12-12T01:00Z",
-      "eventId": "401906856",
-      "sport": "basketball/mens-college-basketball",
-      "teamIds": [
-        "2509",
-        "2633"
-      ],
-      "videoId": "vQl-i1QUTXc"
-    },
     "basketball/mens-college-basketball:401906872": {
       "channelId": "UCiWLfSweyRNmLpgEHekhoAg",
       "date": "2026-12-12T22:50Z",
@@ -539,17 +528,6 @@
       ],
       "videoId": "8qGEb0YBEaA"
     },
-    "basketball/mens-college-basketball:401909803": {
-      "channelId": "UCLnfOCTbfqMy_3ah8OmTHEQ",
-      "date": "2026-12-12T01:30Z",
-      "eventId": "401909803",
-      "sport": "basketball/mens-college-basketball",
-      "teamIds": [
-        "2306",
-        "2724"
-      ],
-      "videoId": "VeRaUxbeBy8"
-    },
     "basketball/mens-college-basketball:401909804": {
       "channelId": "UCLnfOCTbfqMy_3ah8OmTHEQ",
       "date": "2026-12-19T01:00Z",
@@ -923,17 +901,6 @@
         "97"
       ],
       "videoId": "6knCltFnuFE"
-    },
-    "basketball/mens-college-basketball:401918963": {
-      "channelId": "UC0hy7TcR1gGD8nQBqrF2FaA",
-      "date": "2026-12-12T00:00Z",
-      "eventId": "401918963",
-      "sport": "basketball/mens-college-basketball",
-      "teamIds": [
-        "152",
-        "2430"
-      ],
-      "videoId": "KMl-Aq0s1so"
     },
     "basketball/mens-college-basketball:401918964": {
       "channelId": "UC0hy7TcR1gGD8nQBqrF2FaA",
@@ -2079,17 +2046,6 @@
       ],
       "videoId": "h7E31hM9iGQ"
     },
-    "basketball/womens-college-basketball:401921855": {
-      "channelId": "UCqZQlzSHbVJrwrn5XvzrzcA",
-      "date": "2026-12-12T00:00Z",
-      "eventId": "401921855",
-      "sport": "basketball/womens-college-basketball",
-      "teamIds": [
-        "120",
-        "130"
-      ],
-      "videoId": "-LsqpqDCyek"
-    },
     "basketball/womens-college-basketball:401922858": {
       "channelId": "UCLnfOCTbfqMy_3ah8OmTHEQ",
       "date": "2026-12-20T20:00Z",
@@ -2749,8 +2705,30 @@
         "34"
       ],
       "videoId": "RgYkDUNpU20"
+    },
+    "football/nfl:401873141": {
+      "channelId": "UCDVYQ4Zhbm3S2dlz7P1GBDg",
+      "date": "2026-12-25T18:00Z",
+      "eventId": "401873141",
+      "sport": "football/nfl",
+      "teamIds": [
+        "3",
+        "9"
+      ],
+      "videoId": "Axi2ZDD1OlE"
+    },
+    "football/nfl:401873142": {
+      "channelId": "UCDVYQ4Zhbm3S2dlz7P1GBDg",
+      "date": "2026-12-25T21:30Z",
+      "eventId": "401873142",
+      "sport": "football/nfl",
+      "teamIds": [
+        "2",
+        "7"
+      ],
+      "videoId": "TXUpESg0_fE"
     }
   },
   "schema": 1,
-  "updated": "2026-12-25T12:40:58.642511+00:00"
+  "updated": "2026-12-26T02:17:59.068133+00:00"
 }
