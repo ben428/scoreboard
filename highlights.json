@@ -2166,8 +2166,19 @@
         "25"
       ],
       "videoId": "PcIhkFSZA_k"
+    },
+    "football/nfl:401873154": {
+      "channelId": "UCDVYQ4Zhbm3S2dlz7P1GBDg",
+      "date": "2026-12-28T01:20Z",
+      "eventId": "401873154",
+      "sport": "football/nfl",
+      "teamIds": [
+        "30",
+        "6"
+      ],
+      "videoId": "NedkF2zVDsE"
     }
   },
   "schema": 1,
-  "updated": "2026-12-28T02:00:40.009036+00:00"
+  "updated": "2026-12-28T05:30:27.900547+00:00"
 }
