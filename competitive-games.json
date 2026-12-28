@@ -1341,15 +1341,6 @@
         "2545"
       ]
     },
-    "basketball/womens-college-basketball:401920012": {
-      "date": "2026-12-14T17:00Z",
-      "eventId": "401920012",
-      "sport": "basketball/womens-college-basketball",
-      "teamIds": [
-        "195",
-        "79"
-      ]
-    },
     "basketball/womens-college-basketball:401921499": {
       "date": "2026-12-15T02:30Z",
       "eventId": "401921499",
@@ -1622,5 +1613,5 @@
     }
   },
   "schema": 1,
-  "updated": "2026-12-28T16:30:41.557928+00:00"
+  "updated": "2026-12-28T20:00:34.456004+00:00"
 }
