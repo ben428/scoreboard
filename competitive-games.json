@@ -315,15 +315,6 @@
         "309"
       ]
     },
-    "basketball/mens-college-basketball:401912713": {
-      "date": "2026-12-16T00:00Z",
-      "eventId": "401912713",
-      "sport": "basketball/mens-college-basketball",
-      "teamIds": [
-        "152",
-        "153"
-      ]
-    },
     "basketball/mens-college-basketball:401916301": {
       "date": "2026-12-19T18:00Z",
       "eventId": "401916301",
@@ -421,15 +412,6 @@
       "teamIds": [
         "2511",
         "2698"
-      ]
-    },
-    "basketball/mens-college-basketball:401917943": {
-      "date": "2026-12-16T00:30Z",
-      "eventId": "401917943",
-      "sport": "basketball/mens-college-basketball",
-      "teamIds": [
-        "2110",
-        "2837"
       ]
     },
     "basketball/mens-college-basketball:401917945": {
@@ -691,15 +673,6 @@
       "teamIds": [
         "2681",
         "2885"
-      ]
-    },
-    "basketball/mens-college-basketball:401920909": {
-      "date": "2026-12-16T00:00Z",
-      "eventId": "401920909",
-      "sport": "basketball/mens-college-basketball",
-      "teamIds": [
-        "2184",
-        "48"
       ]
     },
     "basketball/mens-college-basketball:401920910": {
@@ -1251,6 +1224,15 @@
         "2437"
       ]
     },
+    "basketball/mens-college-basketball:401929416": {
+      "date": "2026-12-29T22:00Z",
+      "eventId": "401929416",
+      "sport": "basketball/mens-college-basketball",
+      "teamIds": [
+        "130174",
+        "2640"
+      ]
+    },
     "basketball/mens-college-basketball:401929626": {
       "date": "2026-12-19T03:00Z",
       "eventId": "401929626",
@@ -1577,5 +1559,5 @@
     }
   },
   "schema": 1,
-  "updated": "2026-12-29T22:30:49.561965+00:00"
+  "updated": "2026-12-30T00:49:37.930653+00:00"
 }
