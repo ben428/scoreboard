@@ -671,6 +671,17 @@
       ],
       "videoId": "G19IVmxOYg4"
     },
+    "basketball/mens-college-basketball:401918097": {
+      "channelId": "UC0hy7TcR1gGD8nQBqrF2FaA",
+      "date": "2026-12-30T19:00Z",
+      "eventId": "401918097",
+      "sport": "basketball/mens-college-basketball",
+      "teamIds": [
+        "24",
+        "87"
+      ],
+      "videoId": "eIMViEdCk3E"
+    },
     "basketball/mens-college-basketball:401918953": {
       "channelId": "UC0hy7TcR1gGD8nQBqrF2FaA",
       "date": "2026-12-17T02:00Z",
@@ -1221,6 +1232,17 @@
       ],
       "videoId": "5rJsZrAcAXo"
     },
+    "basketball/mens-college-basketball:401925736": {
+      "channelId": "UC93aXowsPvStnLBpOLy1Lqg",
+      "date": "2026-12-30T17:00Z",
+      "eventId": "401925736",
+      "sport": "basketball/mens-college-basketball",
+      "teamIds": [
+        "130",
+        "2649"
+      ],
+      "videoId": "TkQ98L0upo0"
+    },
     "basketball/mens-college-basketball:401925759": {
       "channelId": "UC93aXowsPvStnLBpOLy1Lqg",
       "date": "2026-12-22T23:00Z",
@@ -1242,6 +1264,17 @@
         "2502"
       ],
       "videoId": "t2yaLdsZ0wM"
+    },
+    "basketball/mens-college-basketball:401926066": {
+      "channelId": "UC93aXowsPvStnLBpOLy1Lqg",
+      "date": "2026-12-30T19:00Z",
+      "eventId": "401926066",
+      "sport": "basketball/mens-college-basketball",
+      "teamIds": [
+        "158",
+        "2441"
+      ],
+      "videoId": "QhUaoBk4IvY"
     },
     "basketball/mens-college-basketball:401926136": {
       "channelId": "UC93aXowsPvStnLBpOLy1Lqg",
@@ -1980,6 +2013,17 @@
       ],
       "videoId": "Kzn-6gulT3Q"
     },
+    "football/college-football:401874427": {
+      "channelId": "UCzRWWsFjqHk1an4OnVPsl9g",
+      "date": "2026-12-30T16:30Z",
+      "eventId": "401874427",
+      "sport": "football/college-football",
+      "teamIds": [
+        "2",
+        "97"
+      ],
+      "videoId": "Blt3CM0k-bo"
+    },
     "football/college-football:401915245": {
       "channelId": "UC0hy7TcR1gGD8nQBqrF2FaA",
       "date": "2026-12-24T00:30Z",
@@ -2356,5 +2400,5 @@
     }
   },
   "schema": 1,
-  "updated": "2026-12-30T16:59:23.777905+00:00"
+  "updated": "2026-12-30T22:30:29.967597+00:00"
 }
