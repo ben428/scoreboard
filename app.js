@@ -309,8 +309,46 @@ function relevant(e,now=Date.now()){
  return isUpcoming(e,now)&&delta<=7*86400000;
 }
 function feedNotice(d){return d?.partial||d?.stale?'<p class="details" role="status">Some scores may be out of date. Retrying automatically.</p>':''}
+const favoritesKey='scoreboard.favoritesCollapsed';
+const favoritesToggle=document.querySelector('#favorites-toggle');
+function readFavoritesPreference(){
+ try{return localStorage.getItem(favoritesKey)==='1'}catch{return false}
+}
+let favoritesCollapsed=readFavoritesPreference();
+favoritesToggle.onclick=()=>{
+ favoritesCollapsed=!favoritesCollapsed;
+ try{localStorage.setItem(favoritesKey,favoritesCollapsed?'1':'0')}catch{}
+ render();
+};
+function favoritesSummary(now){
+ if(noSpoilers)return '';
+ const formatter=dateFormatter({timeZone:'America/New_York',year:'numeric',month:'numeric',day:'numeric'});
+ const today=formatter.format(now),games=new Set(),live=new Set();
+ teams.forEach((team,i)=>{
+  const feed=data[i];
+  if(!feed||feed.error||feed.stale)return;
+  for(const game of feed.events||[]){
+   const start=eventTime(game);
+   if(!Number.isFinite(start))continue;
+   // Skip distant schedule entries before formatting dates on older devices.
+   if(Math.abs(start-now)>25*3600000&&state(game)!=='in')continue;
+   if(isCanceled(game)||condition(game)==='Postponed')continue;
+   const key=team.path+':'+(game.id||team.id+':'+start);
+   if(formatter.format(start)===today)games.add(key);
+   if(isLive(game))live.add(key);
+  }
+ });
+ return (games.size?' · '+games.size+(games.size===1?' game':' games')+' today':'')+(live.size?' · '+live.size+' live':'');
+}
 function render(){
  const now=Date.now();
+ favoritesToggle.setAttribute('aria-expanded',String(!favoritesCollapsed));
+ document.querySelector('#cards').hidden=favoritesCollapsed;
+ document.querySelector('#favorites-summary').textContent=favoritesCollapsed?favoritesSummary(now):'';
+ if(favoritesCollapsed){
+  setHTML('#cards','');
+  return;
+ }
  const cards=teams.map((t,i)=>{
   const d=data[i];
   if(!d)return '';
