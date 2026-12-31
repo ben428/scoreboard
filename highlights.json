@@ -1474,6 +1474,17 @@
       ],
       "videoId": "kYUkpK9b1Qc"
     },
+    "basketball/womens-college-basketball:401918044": {
+      "channelId": "UC0hy7TcR1gGD8nQBqrF2FaA",
+      "date": "2026-12-31T17:00Z",
+      "eventId": "401918044",
+      "sport": "basketball/womens-college-basketball",
+      "teamIds": [
+        "103",
+        "97"
+      ],
+      "videoId": "EdNToLDEF_A"
+    },
     "basketball/womens-college-basketball:401918266": {
       "channelId": "UC0hy7TcR1gGD8nQBqrF2FaA",
       "date": "2026-12-19T19:00Z",
@@ -1517,6 +1528,17 @@
         "87"
       ],
       "videoId": "0vYhbp2zmIw"
+    },
+    "basketball/womens-college-basketball:401918277": {
+      "channelId": "UC0hy7TcR1gGD8nQBqrF2FaA",
+      "date": "2026-12-31T19:00Z",
+      "eventId": "401918277",
+      "sport": "basketball/womens-college-basketball",
+      "teamIds": [
+        "221",
+        "259"
+      ],
+      "videoId": "KT_0C66Rii4"
     },
     "basketball/womens-college-basketball:401921856": {
       "channelId": "UCqZQlzSHbVJrwrn5XvzrzcA",
@@ -2002,6 +2024,17 @@
       ],
       "videoId": "OG31zbwioFg"
     },
+    "football/college-football:401874429": {
+      "channelId": "UCzRWWsFjqHk1an4OnVPsl9g",
+      "date": "2026-12-31T17:00Z",
+      "eventId": "401874429",
+      "sport": "football/college-football",
+      "teamIds": [
+        "158",
+        "57"
+      ],
+      "videoId": "jf8UqnzQGs8"
+    },
     "football/college-football:401915245": {
       "channelId": "UC0hy7TcR1gGD8nQBqrF2FaA",
       "date": "2026-12-24T00:30Z",
@@ -2378,5 +2411,5 @@
     }
   },
   "schema": 1,
-  "updated": "2026-12-31T14:27:31.064553+00:00"
+  "updated": "2026-12-31T22:30:28.428519+00:00"
 }
