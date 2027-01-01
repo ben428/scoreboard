@@ -1341,15 +1341,6 @@
         "2630"
       ]
     },
-    "basketball/mens-college-basketball:401925825": {
-      "date": "2026-12-18T17:00Z",
-      "eventId": "401925825",
-      "sport": "basketball/mens-college-basketball",
-      "teamIds": [
-        "2429",
-        "82"
-      ]
-    },
     "basketball/mens-college-basketball:401925835": {
       "date": "2026-12-20T21:00Z",
       "eventId": "401925835",
@@ -2000,5 +1991,5 @@
     }
   },
   "schema": 1,
-  "updated": "2027-01-01T05:31:09.610207+00:00"
+  "updated": "2027-01-01T17:24:06.839263+00:00"
 }
