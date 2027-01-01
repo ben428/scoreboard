@@ -1320,6 +1320,17 @@
       ],
       "videoId": "PUShGsnvJZk"
     },
+    "basketball/womens-college-basketball:401912829": {
+      "channelId": "UCiWLfSweyRNmLpgEHekhoAg",
+      "date": "2027-01-01T01:00Z",
+      "eventId": "401912829",
+      "sport": "basketball/womens-college-basketball",
+      "teamIds": [
+        "145",
+        "201"
+      ],
+      "videoId": "oMN21p5CV98"
+    },
     "basketball/womens-college-basketball:401912830": {
       "channelId": "UCiWLfSweyRNmLpgEHekhoAg",
       "date": "2027-01-01T00:00Z",
@@ -1506,6 +1517,17 @@
         "87"
       ],
       "videoId": "ICuPigqRPaE"
+    },
+    "basketball/womens-college-basketball:401918271": {
+      "channelId": "UC0hy7TcR1gGD8nQBqrF2FaA",
+      "date": "2027-01-01T01:00Z",
+      "eventId": "401918271",
+      "sport": "basketball/womens-college-basketball",
+      "teamIds": [
+        "150",
+        "258"
+      ],
+      "videoId": "osOetc5vENk"
     },
     "basketball/womens-college-basketball:401918277": {
       "channelId": "UC0hy7TcR1gGD8nQBqrF2FaA",
@@ -2035,6 +2057,17 @@
       ],
       "videoId": "ePPPQg0XNWk"
     },
+    "football/college-football:401874431": {
+      "channelId": "UCzRWWsFjqHk1an4OnVPsl9g",
+      "date": "2027-01-01T00:30Z",
+      "eventId": "401874431",
+      "sport": "football/college-football",
+      "teamIds": [
+        "142",
+        "239"
+      ],
+      "videoId": "MbYi9RjpIHU"
+    },
     "football/college-football:401915245": {
       "channelId": "UC0hy7TcR1gGD8nQBqrF2FaA",
       "date": "2026-12-24T00:30Z",
@@ -2397,8 +2430,19 @@
         "8"
       ],
       "videoId": "rx1GOtYjOzI"
+    },
+    "football/nfl:401873156": {
+      "channelId": "UCDVYQ4Zhbm3S2dlz7P1GBDg",
+      "date": "2027-01-01T01:15Z",
+      "eventId": "401873156",
+      "sport": "football/nfl",
+      "teamIds": [
+        "33",
+        "4"
+      ],
+      "videoId": "gHRX_kkJCtE"
     }
   },
   "schema": 1,
-  "updated": "2027-01-01T03:49:54.663857+00:00"
+  "updated": "2027-01-01T05:30:22.930037+00:00"
 }
