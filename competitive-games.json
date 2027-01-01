@@ -261,6 +261,15 @@
         "24"
       ]
     },
+    "basketball/mens-college-basketball:401911711": {
+      "date": "2027-01-01T01:45Z",
+      "eventId": "401911711",
+      "sport": "basketball/mens-college-basketball",
+      "teamIds": [
+        "2634",
+        "88"
+      ]
+    },
     "basketball/mens-college-basketball:401911826": {
       "date": "2026-12-19T21:00Z",
       "eventId": "401911826",
@@ -1467,6 +1476,15 @@
         "2429"
       ]
     },
+    "basketball/mens-college-basketball:401927753": {
+      "date": "2027-01-01T01:00Z",
+      "eventId": "401927753",
+      "sport": "basketball/mens-college-basketball",
+      "teamIds": [
+        "249",
+        "2724"
+      ]
+    },
     "basketball/mens-college-basketball:401928355": {
       "date": "2026-12-23T00:00Z",
       "eventId": "401928355",
@@ -1593,6 +1611,15 @@
         "99"
       ]
     },
+    "basketball/womens-college-basketball:401912829": {
+      "date": "2027-01-01T01:00Z",
+      "eventId": "401912829",
+      "sport": "basketball/womens-college-basketball",
+      "teamIds": [
+        "145",
+        "201"
+      ]
+    },
     "basketball/womens-college-basketball:401912962": {
       "date": "2026-12-18T23:00Z",
       "eventId": "401912962",
@@ -1654,6 +1681,15 @@
       "teamIds": [
         "25",
         "87"
+      ]
+    },
+    "basketball/womens-college-basketball:401918271": {
+      "date": "2027-01-01T01:00Z",
+      "eventId": "401918271",
+      "sport": "basketball/womens-college-basketball",
+      "teamIds": [
+        "150",
+        "258"
       ]
     },
     "basketball/womens-college-basketball:401922063": {
@@ -1937,5 +1973,5 @@
     }
   },
   "schema": 1,
-  "updated": "2027-01-01T02:01:10.807442+00:00"
+  "updated": "2027-01-01T03:50:47.263953+00:00"
 }
